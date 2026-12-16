@@ -1,0 +1,4120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DREAMVAULT — Your Dreams. Your Money. Your Future.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & TOKENS — PREMIUM MINIMALISM / MODERN LUXURY
+       ========================================================================== */
+    :root {
+      --bg-primary: #F7F4EF;
+      --bg-secondary: #EFEAE1;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #FAF8F5;
+      --text-primary: #302820;
+      --text-secondary: #8C8379;
+      --text-muted: #ABA39A;
+      --accent-gold: #C4A574;
+      --accent-gold-hover: #B3925E;
+      --accent-gold-soft: rgba(196, 165, 116, 0.14);
+      --border-beige: #E9E0D3;
+      --border-subtle: rgba(48, 40, 32, 0.08);
+      --success: #4F795B;
+      --success-bg: rgba(79, 121, 91, 0.12);
+      --warning: #B6823E;
+      --warning-bg: rgba(182, 130, 62, 0.12);
+      --danger: #A84A44;
+      --danger-bg: rgba(168, 74, 68, 0.12);
+      --shadow-sm: 0 2px 10px rgba(48, 40, 32, 0.03);
+      --shadow-md: 0 10px 30px rgba(48, 40, 32, 0.05);
+      --shadow-lg: 0 20px 50px rgba(48, 40, 32, 0.09);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --sidebar-width: 268px;
+      --transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    body.dark-mode {
+      --bg-primary: #171412;
+      --bg-secondary: #1F1B18;
+      --bg-card: #241F1C;
+      --bg-card-subtle: #2A2420;
+      --text-primary: #F2ECE4;
+      --text-secondary: #A69C90;
+      --text-muted: #786E63;
+      --accent-gold: #CCA972;
+      --accent-gold-hover: #DBB982;
+      --accent-gold-soft: rgba(204, 169, 114, 0.15);
+      --border-beige: #352E29;
+      --border-subtle: rgba(242, 236, 228, 0.07);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-beige); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-gold); }
+
+    /* ==========================================================================
+       APP LAYOUT & SIDEBAR
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-card);
+      border-right: 1px solid var(--border-beige);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 50;
+      padding: 26px 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .brand-block {
+      padding: 0 10px 24px;
+      border-bottom: 1px solid var(--border-beige);
+      margin-bottom: 18px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--text-primary);
+      color: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    body.dark-mode .brand-mark {
+      background: var(--accent-gold);
+      color: #171412;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 2px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 13.5px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .nav-item:hover {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--accent-gold-soft);
+      color: var(--text-primary);
+      font-weight: 600;
+      border-color: rgba(196, 165, 116, 0.28);
+    }
+
+    .nav-item.active svg {
+      color: var(--accent-gold);
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-beige);
+      margin-top: 12px;
+    }
+
+    .quote-mini {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    /* Main Content Area */
+    .main-wrapper {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 244, 239, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-beige);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    body.dark-mode .topbar {
+      background: rgba(23, 20, 18, 0.86);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-beige);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .page-heading {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .page-date {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .content-container {
+      padding: 28px 32px 60px;
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       BUTTONS, INPUTS & BADGES
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--text-primary);
+      color: var(--bg-card);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    body.dark-mode .btn-primary {
+      background: var(--accent-gold);
+      color: #171412;
+    }
+
+    .btn-gold {
+      background: var(--accent-gold);
+      color: #FFFFFF;
+    }
+
+    .btn-gold:hover {
+      background: var(--accent-gold-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-beige);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-secondary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 10px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: rgba(168, 74, 68, 0.2);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+
+    .btn-icon {
+      padding: 8px;
+      width: 34px;
+      height: 34px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 15px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-beige);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px var(--accent-gold-soft);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-neutral { background: var(--bg-secondary); color: var(--text-secondary); }
+    .badge-gold { background: var(--accent-gold-soft); color: var(--accent-gold); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+
+    /* ==========================================================================
+       CARDS & GRIDS
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .kpi-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-beige);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-gold);
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-foot {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .dashboard-bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-secondary);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-gold);
+      border-radius: 99px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-fill.completed {
+      background: var(--success);
+    }
+
+    /* Main Dream Hero Card */
+    .main-dream-hero {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .dream-hero-img {
+      width: 100%;
+      height: 195px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      border: 1px solid var(--border-beige);
+      background: var(--bg-secondary);
+    }
+
+    /* ==========================================================================
+       DREAMS GRID
+       ========================================================================== */
+    .dreams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .dream-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .dream-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .dream-card.is-main {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 1px var(--accent-gold), var(--shadow-md);
+    }
+
+    .dream-img-wrap {
+      position: relative;
+      height: 180px;
+      background: var(--bg-secondary);
+      overflow: hidden;
+    }
+
+    .dream-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .dream-badges-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .dream-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dream-amounts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .dream-amt-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .dream-amt-item strong {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       TABLES & LISTS
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-beige);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--bg-card-subtle);
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .list-item:first-child {
+      padding-top: 0;
+    }
+
+    /* ==========================================================================
+       CHARTS (PURE SVG / CSS)
+       ========================================================================== */
+    .chart-container {
+      width: 100%;
+      min-height: 220px;
+      position: relative;
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      height: 190px;
+      padding-top: 24px;
+      border-bottom: 1px solid var(--border-beige);
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 8px;
+      position: relative;
+    }
+
+    .bar-pair {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 100%;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .bar-stick {
+      width: 100%;
+      max-width: 24px;
+      border-radius: 6px 6px 0 0;
+      background: var(--accent-gold);
+      transition: height 0.4s ease;
+      min-height: 3px;
+      position: relative;
+    }
+
+    .bar-stick.expense {
+      background: var(--text-secondary);
+      opacity: 0.45;
+    }
+
+    .bar-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       DISCIPLINE HABIT TRACKER
+       ========================================================================== */
+    .habit-row {
+      display: grid;
+      grid-template-columns: 230px 1fr 110px;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+    }
+
+    .habit-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .habit-day-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-beige);
+      background: var(--bg-card-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 11px;
+    }
+
+    .habit-day-btn.checked {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .habit-day-btn.today {
+      border-color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       VISION BOARD (MASONRY)
+       ========================================================================== */
+    .masonry-grid {
+      columns: 4 250px;
+      column-gap: 18px;
+    }
+
+    .vision-pin {
+      break-inside: avoid;
+      background: var(--bg-card);
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .vision-pin:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .vision-pin img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .vision-quote-card {
+      padding: 28px 22px;
+      background: var(--bg-card-subtle);
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       EARNINGS CALENDAR
+       ========================================================================== */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-head {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 6px 0;
+    }
+
+    .cal-cell {
+      min-height: 68px;
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      background: var(--bg-card-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .cal-cell.has-income {
+      background: var(--accent-gold-soft);
+      border-color: rgba(196, 165, 116, 0.45);
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    /* ==========================================================================
+       ACHIEVEMENTS
+       ========================================================================== */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .achievement-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0.58;
+      transition: var(--transition);
+    }
+
+    .achievement-card.unlocked {
+      opacity: 1;
+      border-color: var(--accent-gold);
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--accent-gold-soft) 100%);
+    }
+
+    .ach-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .achievement-card.unlocked .ach-icon {
+      background: var(--accent-gold);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       MODALS, FOCUS OVERLAY & TOASTS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 20, 18, 0.52);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-beige);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-beige);
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: var(--text-primary);
+      color: var(--bg-card);
+      padding: 13px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 42px 20px;
+      border: 1px dashed var(--border-beige);
+      border-radius: var(--radius-md);
+      background: var(--bg-card-subtle);
+    }
+
+    .empty-state-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-beige);
+      color: var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .empty-state h4 {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      max-width: 380px;
+      margin: 0 auto 16px;
+    }
+
+    /* Focus Mode Overlay */
+    .focus-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-primary);
+      z-index: 150;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .focus-overlay.active {
+      display: flex;
+    }
+
+    .focus-timer-display {
+      font-family: var(--font-serif);
+      font-size: clamp(64px, 12vw, 118px);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin: 18px 0;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .checkbox-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-beige);
+      background: var(--bg-card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .checkbox-circle.checked {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #FFFFFF;
+    }
+
+    /* Filter Bar */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 40;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .dashboard-bottom-grid { grid-template-columns: 1fr; }
+      .habit-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.open {
+        display: block;
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .topbar {
+        padding: 14px 18px;
+      }
+      .content-container {
+        padding: 20px 16px 50px;
+      }
+      .main-dream-hero {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-heading { font-size: 22px; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi-card { padding: 14px; }
+      .kpi-value { font-size: 18px; }
+      .topbar-actions .btn span.hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <a href="#dashboard" class="brand-logo" onclick="navigate('dashboard'); return false;">
+          <div class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+              <line x1="12" y1="22" x2="12" y2="15.5"></line>
+              <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">DREAMVAULT</div>
+          </div>
+        </a>
+        <div class="brand-tagline">Your Dreams. Your Money. Your Future.</div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="dashboard" onclick="navigate('dashboard')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="dreams" onclick="navigate('dreams')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span>My Dreams</span>
+          <span class="nav-badge" id="navDreamsCount">0</span>
+        </button>
+        <button class="nav-item" data-view="ugc" onclick="navigate('ugc')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+          <span>UGC Studio</span>
+          <span class="nav-badge" id="navUgcCount">0</span>
+        </button>
+        <button class="nav-item" data-view="finance" onclick="navigate('finance')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>My Finance</span>
+        </button>
+        <button class="nav-item" data-view="discipline" onclick="navigate('discipline')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Discipline</span>
+        </button>
+        <button class="nav-item" data-view="planner" onclick="navigate('planner')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>My Planner</span>
+        </button>
+        <button class="nav-item" data-view="achievements" onclick="navigate('achievements')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span>Achievements</span>
+          <span class="nav-badge" id="navAchCount">0/10</span>
+        </button>
+        <button class="nav-item" data-view="vision" onclick="navigate('vision')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Vision Board</span>
+        </button>
+        <button class="nav-item" data-view="review" onclick="navigate('review')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Weekly Review</span>
+        </button>
+        <button class="nav-item" data-view="settings" onclick="navigate('settings')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="quote-mini" id="sidebarQuote">
+          “Small disciplined steps every day build the future you dream about.”
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleSidebar(true)" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-heading" id="topbarTitle">Welcome back!</h1>
+            <div class="page-date" id="topbarSubtitle">Loading date...</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-sm" onclick="openFocusMode()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="hide-xs">Focus Mode</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="openDreamModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>+ Add Dream</span>
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="openTransactionModal('Income')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>+ Add Income</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- ==================================================================
+             1. DASHBOARD VIEW
+             ================================================================== -->
+        <section class="view-section active" id="view-dashboard">
+          <!-- KPI Row -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span>Total Earnings</span>
+                <div class="kpi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+              </div>
+              <div class="kpi-value" id="dashTotalEarnings">0 ₸</div>
+              <div class="kpi-foot">Monthly: <strong id="dashMonthlyEarnings">0 ₸</strong></div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span>Total Savings</span>
+                <div class="kpi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/></svg></div>
+              </div>
+              <div class="kpi-value" id="dashTotalSavings">0 ₸</div>
+              <div class="kpi-foot">Allocated across <span id="dashDreamsCount">0</span> dreams</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span>Available Balance</span>
+                <div class="kpi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+              </div>
+              <div class="kpi-value" id="dashAvailableBalance">0 ₸</div>
+              <div class="kpi-foot">Spendable or ready to allocate</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span>Remaining to Goal</span>
+                <div class="kpi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+              </div>
+              <div class="kpi-value" id="dashRemainingGoal">0 ₸</div>
+              <div class="kpi-foot">Completed Orders: <strong id="dashCompletedOrders">0</strong></div>
+            </div>
+          </div>
+
+          <!-- Main Dream & Monthly Chart -->
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">My Main Dream</div>
+                  <div class="card-subtitle">Primary financial milestone & countdown</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="navigate('dreams')">Manage Dreams</button>
+              </div>
+              <div id="dashMainDreamContainer"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Monthly Earnings</div>
+                  <div class="card-subtitle">6-month income & savings overview</div>
+                </div>
+                <span class="badge badge-gold" id="dashWeeklyProgressBadge">Week: 0%</span>
+              </div>
+              <div class="chart-container" id="dashMonthlyChart"></div>
+            </div>
+          </div>
+
+          <!-- Bottom 3 Columns: Today's Focus, Recent Transactions, UGC Projects -->
+          <div class="dashboard-bottom-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Today's Focus</div>
+                  <div class="card-subtitle">Priority tasks & daily habits</div>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="navigate('planner')">Planner →</button>
+              </div>
+              <div id="dashTodayFocusList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Recent Transactions</div>
+                  <div class="card-subtitle">Latest cash flow entries</div>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="navigate('finance')">All →</button>
+              </div>
+              <div id="dashRecentTxList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">UGC Projects</div>
+                  <div class="card-subtitle">Active brand collaborations</div>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="navigate('ugc')">Studio →</button>
+              </div>
+              <div id="dashUgcList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             2. MY DREAMS VIEW
+             ================================================================== -->
+        <section class="view-section" id="view-dreams">
+          <div class="toolbar-row">
+            <div>
+              <h2 class="card-title" style="font-size:18px;">Dream Vault & Savings Goals</h2>
+              <p class="card-subtitle">Create dedicated vaults, allocate funds from your balance, and track countdowns.</p>
+            </div>
+            <div class="filter-group">
+              <select id="dreamFilterStatus" onchange="renderDreamsView()" style="width:auto;">
+                <option value="all">All Dreams</option>
+                <option value="active">In Progress</option>
+                <option value="achieved">Achieved</option>
+              </select>
+              <button class="btn btn-primary" onclick="openDreamModal()">+ New Dream Vault</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom:20px;">
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Total Target Value</span></div>
+              <div class="kpi-value" id="dreamsTotalTarget">0 ₸</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Total Saved in Vaults</span></div>
+              <div class="kpi-value" id="dreamsTotalSaved">0 ₸</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Available to Allocate</span></div>
+              <div class="kpi-value" id="dreamsAvailBalance">0 ₸</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Achieved Dreams</span></div>
+              <div class="kpi-value" id="dreamsAchievedCount">0</div>
+            </div>
+          </div>
+
+          <div class="dreams-grid" id="dreamsGrid"></div>
+        </section>
+
+        <!-- ==================================================================
+             3. UGC STUDIO VIEW
+             ================================================================== -->
+        <section class="view-section" id="view-ugc">
+          <div class="toolbar-row">
+            <div>
+              <h2 class="card-title" style="font-size:18px;">UGC Creator Studio</h2>
+              <p class="card-subtitle">Manage brand collaborations, deadlines, pricing calculator & brand CRM.</p>
+            </div>
+            <div class="filter-group">
+              <button class="btn btn-secondary" onclick="openCalculatorModal()">Rate Calculator</button>
+              <button class="btn btn-secondary" onclick="openBrandModal()">+ Add Brand</button>
+              <button class="btn btn-primary" onclick="openProjectModal()">+ Add New Project</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Received UGC Income</span></div>
+              <div class="kpi-value" id="ugcPaidTotal">0 ₸</div>
+              <div class="kpi-foot">Counted in real earnings</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Expected Income</span></div>
+              <div class="kpi-value" id="ugcExpectedTotal">0 ₸</div>
+              <div class="kpi-foot">Pending unpaid orders</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Completed Orders</span></div>
+              <div class="kpi-value" id="ugcCompletedCount">0</div>
+              <div class="kpi-foot">Paid brand projects</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Active Pipeline</span></div>
+              <div class="kpi-value" id="ugcActiveCount">0</div>
+              <div class="kpi-foot">In production or review</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:22px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Brand Collaborations & Orders</div>
+                <div class="card-subtitle">Marking a project as "Paid" automatically records real income</div>
+              </div>
+              <select id="ugcStatusFilter" onchange="renderUgcView()" style="width:auto;">
+                <option value="all">All Statuses</option>
+                <option value="Idea">Idea</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Filming">Filming</option>
+                <option value="Editing">Editing</option>
+                <option value="Sent to Client">Sent to Client</option>
+                <option value="Paid">Paid</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div class="table-wrap" id="ugcProjectsTableWrap"></div>
+          </div>
+
+          <!-- Client / Brand Database -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Brand & Client Database</div>
+                <div class="card-subtitle">Potential brands, contacts & outreach status</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="openBrandModal()">+ Add Brand Contact</button>
+            </div>
+            <div class="table-wrap" id="ugcBrandsTableWrap"></div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             4. MY FINANCE VIEW
+             ================================================================== -->
+        <section class="view-section" id="view-finance">
+          <div class="toolbar-row">
+            <div>
+              <h2 class="card-title" style="font-size:18px;">Personal Finance Ledger</h2>
+              <p class="card-subtitle">Strict separation between gross earnings, allocated savings, and spendable balance.</p>
+            </div>
+            <div class="filter-group">
+              <button class="btn btn-secondary" onclick="openTransactionModal('Expense')">- Add Expense</button>
+              <button class="btn btn-primary" onclick="openTransactionModal('Income')">+ Add Income</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Total Income</span></div>
+              <div class="kpi-value" id="finTotalIncome">0 ₸</div>
+              <div class="kpi-foot">All verified inflows</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Total Savings</span></div>
+              <div class="kpi-value" id="finTotalSavings">0 ₸</div>
+              <div class="kpi-foot">Locked in Dream Vaults</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Total Expenses</span></div>
+              <div class="kpi-value" id="finTotalExpenses">0 ₸</div>
+              <div class="kpi-foot">Recorded outflows</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Available Balance</span></div>
+              <div class="kpi-value" id="finAvailableBalance">0 ₸</div>
+              <div class="kpi-foot">Income − Savings − Expenses</div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid" style="margin-bottom:20px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Monthly Cash Flow & Savings Dynamics</div>
+                  <div class="card-subtitle">Income vs Expenses over the last 6 months</div>
+                </div>
+              </div>
+              <div class="chart-container" id="finCashflowChart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Earnings Calendar</div>
+                  <div class="card-subtitle" id="calMonthLabel">Current Month</div>
+                </div>
+                <div class="filter-group">
+                  <button class="btn btn-ghost btn-sm" onclick="changeCalendarMonth(-1)">←</button>
+                  <button class="btn btn-ghost btn-sm" onclick="changeCalendarMonth(1)">→</button>
+                </div>
+              </div>
+              <div id="earningsCalendarContainer"></div>
+            </div>
+          </div>
+
+          <!-- Transactions Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Transaction History</div>
+                <div class="card-subtitle">Filter by type, category, or month</div>
+              </div>
+              <div class="filter-group">
+                <select id="finFilterType" onchange="renderFinanceView()" style="width:auto;">
+                  <option value="all">All Types</option>
+                  <option value="Income">Income</option>
+                  <option value="Expense">Expense</option>
+                </select>
+                <select id="finFilterCategory" onchange="renderFinanceView()" style="width:auto;">
+                  <option value="all">All Categories</option>
+                  <option value="UGC Earnings">UGC Earnings</option>
+                  <option value="Freelance">Freelance</option>
+                  <option value="Business">Business</option>
+                  <option value="Personal Expenses">Personal Expenses</option>
+                  <option value="Education">Education</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Other">Other</option>
+                </select>
+                <input type="month" id="finFilterMonth" onchange="renderFinanceView()" style="width:auto;" />
+              </div>
+            </div>
+            <div class="table-wrap" id="financeTxTableWrap"></div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             5. DISCIPLINE VIEW
+             ================================================================== -->
+        <section class="view-section" id="view-discipline">
+          <div class="toolbar-row">
+            <div>
+              <h2 class="card-title" style="font-size:18px;">Discipline & Daily Rituals</h2>
+              <p class="card-subtitle">Every completed day strengthens your streak. Keep showing up at your own pace.</p>
+            </div>
+            <div class="filter-group">
+              <button class="btn btn-secondary" onclick="seedStarterHabits()">+ Add Suggested Rituals</button>
+              <button class="btn btn-primary" onclick="openHabitModal()">+ New Habit</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Today's Completion</span></div>
+              <div class="kpi-value" id="habTodayRate">0%</div>
+              <div class="kpi-foot" id="habTodayFraction">0 of 0 completed</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Weekly Consistency</span></div>
+              <div class="kpi-value" id="habWeeklyRate">0%</div>
+              <div class="kpi-foot">Last 7 days adherence</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>30-Day Consistency</span></div>
+              <div class="kpi-value" id="habMonthlyRate">0%</div>
+              <div class="kpi-foot">Last 30 days adherence</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Best Active Streak</span></div>
+              <div class="kpi-value" id="habBestStreak">0 days</div>
+              <div class="kpi-foot">Consecutive days</div>
+            </div>
+          </div>
+
+          <div id="habitsListContainer"></div>
+        </section>
+
+        <!-- ==================================================================
+             6. MY PLANNER VIEW
+             ================================================================== -->
+        <section class="view-section" id="view-planner">
+          <div class="toolbar-row">
+            <div>
+              <h2 class="card-title" style="font-size:18px;">My Planner & Goals</h2>
+              <p class="card-subtitle">Organize daily tasks, weekly sprints, and monthly milestones.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openTaskModal()">+ Add Task / Goal</button>
+          </div>
+
+          <div class="card" style="margin-bottom:20px;">
+            <div class="toolbar-row" style="margin-bottom:14px;">
+              <div class="filter-group">
+                <button class="btn btn-sm btn-secondary planner-tab active" data-horizon="all" onclick="setPlannerHorizon('all', this)">All</button>
+                <button class="btn btn-sm btn-secondary planner-tab" data-horizon="Daily" onclick="setPlannerHorizon('Daily', this)">Daily Tasks</button>
+                <button class="btn btn-sm btn-secondary planner-tab" data-horizon="Weekly" onclick="setPlannerHorizon('Weekly', this)">Weekly Goals</button>
+                <button class="btn btn-sm btn-secondary planner-tab" data-horizon="Monthly" onclick="setPlannerHorizon('Monthly', this)">Monthly Goals</button>
+              </div>
+              <div class="filter-group">
+                <input type="text" id="plannerSearch" placeholder="Search tasks..." oninput="renderPlannerView()" style="width:190px;" />
+                <select id="plannerCatFilter" onchange="renderPlannerView()" style="width:auto;">
+                  <option value="all">All Categories</option>
+                  <option value="Study">Study</option>
+                  <option value="UGC Work">UGC Work</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Projects">Projects</option>
+                  <option value="Other">Other</option>
+                </select>
+                <select id="plannerStatusFilter" onchange="renderPlannerView()" style="width:auto;">
+                  <option value="all">All Status</option>
+                  <option value="upcoming">Upcoming</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+            </div>
+            <div id="plannerListContainer"></div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             7. ACHIEVEMENTS VIEW
+             ================================================================== -->
+        <section class="view-section" id="view-achievements">
+          <div class="toolbar-row">
+            <div>
+              <h2 class="card-title" style="font-size:18px;">Milestones & Achievements</h2>
+              <p class="card-subtitle">Automatically unlocked as you build wealth, finish UGC orders, and maintain discipline.</p>
+            </div>
+            <span class="badge badge-gold" id="achSummaryBadge">0 of 10 Unlocked</span>
+          </div>
+
+          <div class="achievements-grid" id="achievementsGrid"></div>
+        </section>
+
+        <!-- ==================================================================
+             8. VISION BOARD VIEW
+             ================================================================== -->
+        <section class="view-section" id="view-vision">
+          <div class="toolbar-row">
+            <div>
+              <h2 class="card-title" style="font-size:18px;">Visual Vision Board</h2>
+              <p class="card-subtitle">Curate your aesthetic future: purchases, travel, career, education & quotes.</p>
+            </div>
+            <div class="filter-group">
+              <select id="visionCategoryFilter" onchange="renderVisionView()" style="width:auto;">
+                <option value="all">All Categories</option>
+                <option value="Purchases">Purchases</option>
+                <option value="Travel">Travel</option>
+                <option value="Career">Career</option>
+                <option value="Education">Education</option>
+                <option value="Personal">Personal Dreams</option>
+                <option value="Quote">Quotes</option>
+              </select>
+              <button class="btn btn-primary" onclick="openVisionModal()">+ Add Vision Card</button>
+            </div>
+          </div>
+
+          <div id="visionBoardContainer"></div>
+        </section>
+
+        <!-- ==================================================================
+             9. WEEKLY REVIEW VIEW
+             ================================================================== -->
+        <section class="view-section" id="view-review">
+          <div class="toolbar-row">
+            <div>
+              <h2 class="card-title" style="font-size:18px;">Weekly Executive Review</h2>
+              <p class="card-subtitle">Last 7 days performance compared to the previous 7-day period.</p>
+            </div>
+            <span class="badge badge-neutral" id="reviewPeriodBadge">Current 7-Day Window</span>
+          </div>
+
+          <div class="kpi-grid" id="weeklyReviewKpis"></div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Week-over-Week Comparison</div>
+                  <div class="card-subtitle">This week vs previous week metrics</div>
+                </div>
+              </div>
+              <div id="weeklyComparisonChart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Smart Recommendations</div>
+                  <div class="card-subtitle">Generated from your real financial & habit data</div>
+                </div>
+              </div>
+              <div id="weeklyRecommendationsList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             10. SETTINGS VIEW
+             ================================================================== -->
+        <section class="view-section" id="view-settings">
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Profile & Preferences</div>
+                  <div class="card-subtitle">Personalize your DREAMVAULT workspace</div>
+                </div>
+              </div>
+              <form onsubmit="saveSettingsForm(event)">
+                <div class="form-group">
+                  <label>Your Name</label>
+                  <input type="text" id="setUserName" placeholder="e.g., Amina" />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Currency Symbol</label>
+                    <select id="setCurrency">
+                      <option value="₸">Kazakhstani Tenge (₸)</option>
+                      <option value="$">US Dollar ($)</option>
+                      <option value="€">Euro (€)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Appearance Theme</label>
+                    <select id="setTheme" onchange="previewTheme(this.value)">
+                      <option value="light">Light Mode (Warm Cream)</option>
+                      <option value="dark">Dark Mode (Espresso Luxury)</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Preferences</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Data Backup & Recovery</div>
+                  <div class="card-subtitle">All data is stored locally in your browser (localStorage)</div>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div style="padding:14px; border:1px solid var(--border-beige); border-radius:var(--radius-sm); background:var(--bg-card-subtle);">
+                  <strong style="display:block; margin-bottom:4px;">Export JSON Backup</strong>
+                  <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">Download a complete snapshot of your dreams, finances, UGC orders, habits, and planner.</p>
+                  <button class="btn btn-secondary btn-sm" onclick="exportBackupJSON()">Download JSON Backup</button>
+                </div>
+
+                <div style="padding:14px; border:1px solid var(--border-beige); border-radius:var(--radius-sm); background:var(--bg-card-subtle);">
+                  <strong style="display:block; margin-bottom:4px;">Import JSON Backup</strong>
+                  <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">Restore your DREAMVAULT from a previously exported `.json` file.</p>
+                  <input type="file" id="importJsonInput" accept=".json" onchange="importBackupJSON(event)" style="padding:7px;" />
+                </div>
+
+                <div style="padding:14px; border:1px solid rgba(168,74,68,0.25); border-radius:var(--radius-sm); background:var(--danger-bg);">
+                  <strong style="display:block; color:var(--danger); margin-bottom:4px;">Reset All Workspace Data</strong>
+                  <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">Permanently erase all stored entries and reset DREAMVAULT to a clean state.</p>
+                  <button class="btn btn-danger btn-sm" onclick="confirmResetAllData()">Clear All Data</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODALS
+       ======================================================================== -->
+  <!-- Dream Modal -->
+  <div class="modal-backdrop" id="dreamModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="dreamModalTitle">Create Dream Vault</h3>
+        <button class="btn btn-ghost btn-icon" onclick="closeModal('dreamModal')">✕</button>
+      </div>
+      <form onsubmit="saveDream(event)">
+        <input type="hidden" id="dreamId" />
+        <div class="form-group">
+          <label>Dream Title *</label>
+          <input type="text" id="dreamTitle" placeholder="e.g., MacBook Pro 14, Travel to Seoul, Emergency Fund" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Target Amount (₸) *</label>
+            <input type="number" id="dreamTarget" min="1" step="any" placeholder="850000" required />
+          </div>
+          <div class="form-group">
+            <label>Target Date *</label>
+            <input type="date" id="dreamDate" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Image URL (Optional)</label>
+          <input type="url" id="dreamImage" placeholder="https://images.unsplash.com/..." />
+        </div>
+        <div class="form-group">
+          <label>Description / Why It Matters</label>
+          <textarea id="dreamDesc" placeholder="Describe your dream and how it elevates your life..."></textarea>
+        </div>
+        <div class="form-group" style="flex-direction:row; align-items:center; gap:10px;">
+          <input type="checkbox" id="dreamIsMain" style="width:auto;" />
+          <label for="dreamIsMain" style="margin:0; cursor:pointer;">Set as My Main Dream on Dashboard</label>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('dreamModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Dream</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Funds to Dream Modal -->
+  <div class="modal-backdrop" id="allocateModal">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Funds to Dream</h3>
+        <button class="btn btn-ghost btn-icon" onclick="closeModal('allocateModal')">✕</button>
+      </div>
+      <form onsubmit="submitAllocateFunds(event)">
+        <input type="hidden" id="allocateDreamId" />
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">
+          Allocating money moves funds from your <strong>Available Balance</strong> (<span id="allocAvailLabel">0 ₸</span>) into <strong id="allocDreamNameLabel">Dream</strong>.
+        </p>
+        <div class="form-group">
+          <label>Amount to Save (₸) *</label>
+          <input type="number" id="allocateAmount" min="1" step="any" placeholder="25000" required />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('allocateModal')">Cancel</button>
+          <button type="submit" class="btn btn-gold">Add to Vault</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Transaction Modal -->
+  <div class="modal-backdrop" id="txModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="txModalTitle">Add Financial Transaction</h3>
+        <button class="btn btn-ghost btn-icon" onclick="closeModal('txModal')">✕</button>
+      </div>
+      <form onsubmit="saveTransaction(event)">
+        <input type="hidden" id="txId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Operation Type *</label>
+            <select id="txType" onchange="toggleSavingsAllocationField()">
+              <option value="Income">Income (+)</option>
+              <option value="Expense">Expense (-)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Amount (₸) *</label>
+            <input type="number" id="txAmount" min="1" step="any" placeholder="50000" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Title *</label>
+          <input type="text" id="txTitle" placeholder="e.g., Brand Reels Package, Coffee & Workspace" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="txCategory">
+              <option value="UGC Earnings">UGC Earnings</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Business">Business</option>
+              <option value="Personal Expenses">Personal Expenses</option>
+              <option value="Education">Education</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date *</label>
+            <input type="date" id="txDate" required />
+          </div>
+        </div>
+
+        <!-- Optional Direct Savings Allocation on Income -->
+        <div id="txSavingsBox" style="padding:14px; border:1px solid var(--border-beige); border-radius:var(--radius-sm); background:var(--bg-card-subtle); margin-bottom:14px;">
+          <div style="font-size:12.5px; font-weight:600; margin-bottom:8px; color:var(--text-primary);">
+            How much of this income are you actually saving?
+          </div>
+          <div class="form-row" style="margin-bottom:0;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Save Amount (₸)</label>
+              <input type="number" id="txSaveAmount" min="0" step="any" placeholder="0" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Target Dream Vault</label>
+              <select id="txSaveDreamId"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Comment</label>
+          <input type="text" id="txComment" placeholder="Optional note..." />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('txModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- UGC Project Modal -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="projectModalTitle">New UGC Project</h3>
+        <button class="btn btn-ghost btn-icon" onclick="closeModal('projectModal')">✕</button>
+      </div>
+      <form onsubmit="saveProject(event)">
+        <input type="hidden" id="projId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Brand / Client Name *</label>
+            <input type="text" id="projBrand" placeholder="e.g., Lumiere Skincare" required />
+          </div>
+          <div class="form-group">
+            <label>Project Title *</label>
+            <input type="text" id="projTitle" placeholder="e.g., 2x TikTok Unboxing Videos" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Content Type</label>
+            <input type="text" id="projType" placeholder="Reels / TikTok / Testimonial" />
+          </div>
+          <div class="form-group">
+            <label>Project Price (₸) *</label>
+            <input type="number" id="projPrice" min="0" step="any" placeholder="75000" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Order Date *</label>
+            <input type="date" id="projOrderDate" required />
+          </div>
+          <div class="form-group">
+            <label>Deadline *</label>
+            <input type="date" id="projDeadline" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Project Status *</label>
+            <select id="projStatus" onchange="syncPaymentWithStatus()">
+              <option value="Idea">Idea</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Filming">Filming</option>
+              <option value="Editing">Editing</option>
+              <option value="Sent to Client">Sent to Client</option>
+              <option value="Paid">Paid</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Payment Status *</label>
+            <select id="projPaymentStatus" onchange="syncStatusWithPayment()">
+              <option value="Unpaid">Unpaid (Expected)</option>
+              <option value="Paid">Paid (Received)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Project Description & Deliverables</label>
+          <textarea id="projDesc" placeholder="Brief requirements, hooks, raw footage delivery..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('projectModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Brand CRM Modal -->
+  <div class="modal-backdrop" id="brandModal">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Brand Contact</h3>
+        <button class="btn btn-ghost btn-icon" onclick="closeModal('brandModal')">✕</button>
+      </div>
+      <form onsubmit="saveBrand(event)">
+        <div class="form-group">
+          <label>Brand Name *</label>
+          <input type="text" id="brandName" placeholder="e.g., Golden Apple KZ" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Niche</label>
+            <input type="text" id="brandNiche" placeholder="Beauty / Tech / Lifestyle" />
+          </div>
+          <div class="form-group">
+            <label>Outreach Status</label>
+            <select id="brandStatus">
+              <option value="Lead">Lead</option>
+              <option value="Pitched">Pitched</option>
+              <option value="Negotiating">Negotiating</option>
+              <option value="Active Client">Active Client</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Contact (Email / Instagram / Telegram)</label>
+          <input type="text" id="brandContact" placeholder="@brand_pr or pr@brand.com" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('brandModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Brand</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- UGC Rate Calculator Modal -->
+  <div class="modal-backdrop" id="calcModal">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 class="modal-title">UGC Price Calculator</h3>
+        <button class="btn btn-ghost btn-icon" onclick="closeModal('calcModal')">✕</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Base Rate per Video (₸)</label>
+          <input type="number" id="calcBaseRate" value="35000" oninput="recalcUgcPrice()" />
+        </div>
+        <div class="form-group">
+          <label>Number of Videos</label>
+          <input type="number" id="calcVideoCount" value="2" min="1" oninput="recalcUgcPrice()" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Extra Hooks (+20% each)</label>
+          <input type="number" id="calcHooks" value="1" min="0" oninput="recalcUgcPrice()" />
+        </div>
+        <div class="form-group">
+          <label>Paid Ad Usage Rights</label>
+          <select id="calcUsage" onchange="recalcUgcPrice()">
+            <option value="0">Organic Only (0%)</option>
+            <option value="0.3">30 Days (+30%)</option>
+            <option value="0.5">90 Days (+50%)</option>
+            <option value="1">Perpetual (+100%)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" style="flex-direction:row; align-items:center; gap:10px;">
+        <input type="checkbox" id="calcRaw" onchange="recalcUgcPrice()" style="width:auto;" />
+        <label for="calcRaw" style="margin:0;">Include Raw Footage (+25%)</label>
+      </div>
+      <div style="padding:18px; border-radius:var(--radius-md); background:var(--accent-gold-soft); border:1px solid var(--accent-gold); text-align:center; margin-top:10px;">
+        <div style="font-size:12px; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.05em;">Recommended Package Quote</div>
+        <div style="font-family:var(--font-serif); font-size:34px; font-weight:700; margin-top:4px;" id="calcTotalOutput">91 000 ₸</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Habit Modal -->
+  <div class="modal-backdrop" id="habitModal">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="habitModalTitle">New Daily Habit</h3>
+        <button class="btn btn-ghost btn-icon" onclick="closeModal('habitModal')">✕</button>
+      </div>
+      <form onsubmit="saveHabit(event)">
+        <input type="hidden" id="habitId" />
+        <div class="form-group">
+          <label>Habit Name *</label>
+          <input type="text" id="habitName" placeholder="e.g., English Learning, Programming, UGC Work" required />
+        </div>
+        <div class="form-group">
+          <label>Focus Area</label>
+          <select id="habitCategory">
+            <option value="Language & Study">Language & Study</option>
+            <option value="Career & UGC">Career & UGC</option>
+            <option value="Mindset & Planning">Mindset & Planning</option>
+            <option value="Health & Energy">Health & Energy</option>
+          </select>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('habitModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Habit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Task Modal -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="taskModalTitle">New Planner Item</h3>
+        <button class="btn btn-ghost btn-icon" onclick="closeModal('taskModal')">✕</button>
+      </div>
+      <form onsubmit="saveTask(event)">
+        <input type="hidden" id="taskId" />
+        <div class="form-group">
+          <label>Task / Goal Title *</label>
+          <input type="text" id="taskTitle" placeholder="e.g., Film skincare hook, Complete Python module" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Horizon *</label>
+            <select id="taskHorizon">
+              <option value="Daily">Daily Task</option>
+              <option value="Weekly">Weekly Goal</option>
+              <option value="Monthly">Monthly Goal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="taskCategory">
+              <option value="UGC Work">UGC Work</option>
+              <option value="Study">Study</option>
+              <option value="Personal">Personal</option>
+              <option value="Projects">Projects</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Due Date *</label>
+            <input type="date" id="taskDate" required />
+          </div>
+          <div class="form-group">
+            <label>Time (Optional)</label>
+            <input type="time" id="taskTime" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Priority Level</label>
+          <select id="taskPriority">
+            <option value="High">High Priority</option>
+            <option value="Medium" selected>Medium Priority</option>
+            <option value="Low">Low Priority</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="taskDesc" placeholder="Details or checklist notes..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('taskModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Vision Board Modal -->
+  <div class="modal-backdrop" id="visionModal">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="visionModalTitle">Add Vision Card</h3>
+        <button class="btn btn-ghost btn-icon" onclick="closeModal('visionModal')">✕</button>
+      </div>
+      <form onsubmit="saveVisionCard(event)">
+        <input type="hidden" id="visionId" />
+        <div class="form-group">
+          <label>Title *</label>
+          <input type="text" id="visionTitle" placeholder="e.g., Minimalist Home Studio, Kyoto Autumn" required />
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="visionCategory">
+            <option value="Purchases">Purchases</option>
+            <option value="Travel">Travel</option>
+            <option value="Career">Career</option>
+            <option value="Education">Education</option>
+            <option value="Personal">Personal Dreams</option>
+            <option value="Quote">Quote</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Image URL (Leave empty for Quote Card)</label>
+          <input type="url" id="visionImage" placeholder="https://images.unsplash.com/..." />
+        </div>
+        <div class="form-group">
+          <label>Description or Inspirational Quote</label>
+          <textarea id="visionDesc" placeholder="Write your vision statement or favorite quote..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('visionModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Pin to Board</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (No window.confirm used) -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="confirmTitle">Confirm Action</h3>
+        <button class="btn btn-ghost btn-icon" onclick="closeModal('confirmModal')">✕</button>
+      </div>
+      <p id="confirmMessage" style="font-size:14px; color:var(--text-secondary); margin-bottom:20px;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn btn-secondary" onclick="closeModal('confirmModal')">Cancel</button>
+        <button class="btn btn-danger" id="confirmActionBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Focus Mode Overlay -->
+  <div class="focus-overlay" id="focusOverlay">
+    <span class="badge badge-gold">DEEP FOCUS SESSION</span>
+    <div class="focus-timer-display" id="focusTimerText">25:00</div>
+    <p id="focusQuoteText" style="max-width:460px; color:var(--text-secondary); font-style:italic; margin-bottom:24px;">
+      “Focus on one meaningful step right now. Your future self will thank you.”
+    </p>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+      <button class="btn btn-primary" id="focusStartPauseBtn" onclick="toggleFocusTimer()">Start Session</button>
+      <button class="btn btn-secondary" onclick="resetFocusTimer(25)">25m Pomodoro</button>
+      <button class="btn btn-secondary" onclick="resetFocusTimer(50)">50m Deep Work</button>
+      <button class="btn btn-ghost" onclick="closeFocusMode()">Exit Focus Mode</button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /* ==========================================================================
+       STATE MANAGEMENT & PERSISTENCE (LOCALSTORAGE)
+       ========================================================================== */
+    const STORAGE_KEY = 'dreamvault_state_v1';
+
+    const QUOTES = [
+      "Small disciplined steps every day build the future you dream about.",
+      "Your habits decide your direction; your financial clarity decides your speed.",
+      "Create value with consistency, and watch your dreams become inevitable.",
+      "Elegance is discipline made visible in your work, finances, and time.",
+      "Every tenge saved with intention is a brick in your future freedom."
+    ];
+
+    const ACHIEVEMENT_DEFS = [
+      { id: 'earn_1k', title: 'First 1,000 ₸', desc: 'Earn your first 1,000 ₸ in total income.', check: (s, m) => m.totalEarnings >= 1000 },
+      { id: 'earn_10k', title: 'First 10,000 ₸', desc: 'Reach 10,000 ₸ in cumulative earnings.', check: (s, m) => m.totalEarnings >= 10000 },
+      { id: 'earn_50k', title: 'First 50,000 ₸', desc: 'Reach 50,000 ₸ in cumulative earnings.', check: (s, m) => m.totalEarnings >= 50000 },
+      { id: 'earn_100k', title: 'First 100,000 ₸', desc: 'Cross the 100,000 ₸ total earnings milestone.', check: (s, m) => m.totalEarnings >= 100000 },
+      { id: 'ugc_client', title: 'First UGC Client', desc: 'Add your first brand collaboration in UGC Studio.', check: (s) => s.projects.length >= 1 },
+      { id: 'ugc_paid', title: 'First Paid Project', desc: 'Receive payment for a completed UGC order.', check: (s) => s.projects.filter(p => p.paymentStatus === 'Paid').length >= 1 },
+      { id: 'ugc_5', title: '5 Completed Orders', desc: 'Successfully complete and get paid for 5 UGC orders.', check: (s) => s.projects.filter(p => p.paymentStatus === 'Paid').length >= 5 },
+      { id: 'dream_1', title: 'First Dream Achieved', desc: 'Reach 100% savings on your first Dream Vault.', check: (s) => s.dreams.some(d => d.savedAmount >= d.targetAmount && d.targetAmount > 0) },
+      { id: 'streak_7', title: '7-Day Discipline', desc: 'Maintain a 7-day consecutive streak on any habit.', check: (s, m) => m.bestStreak >= 7 },
+      { id: 'streak_30', title: '30-Day Consistency', desc: 'Maintain a 30-day consecutive streak on any habit.', check: (s, m) => m.bestStreak >= 30 }
+    ];
+
+    function getDefaultState() {
+      return {
+        settings: {
+          userName: '',
+          currency: '₸',
+          theme: 'light'
+        },
+        dreams: [],
+        transactions: [],
+        projects: [],
+        brands: [],
+        habits: [],
+        tasks: [],
+        vision: [],
+        unlockedAchievements: {}
+      };
+    }
+
+    let state = loadState();
+    let currentView = 'dashboard';
+    let calendarViewDate = new Date();
+    let plannerHorizonFilter = 'all';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed, settings: { ...getDefaultState().settings, ...(parsed.settings || {}) } };
+      } catch (e) {
+        console.error('Failed to load DREAMVAULT state:', e);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        evaluateAchievements();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Storage error: unable to save locally.', 'danger');
+      }
+    }
+
+    /* ==========================================================================
+       UTILITY FUNCTIONS & FINANCIAL CALCULATIONS
+       ========================================================================== */
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatMoney(num) {
+      const val = Math.round(Number(num) || 0);
+      const cur = state.settings.currency || '₸';
+      return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + cur;
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getFallbackImage(title) {
+      const label = encodeURIComponent((title || 'DREAMVAULT').slice(0, 22));
+      return `https://placehold.co/600x400/E9E0D3/302820?text=${label}`;
+    }
+
+    function daysUntil(dateStr) {
+      if (!dateStr) return null;
+      const target = new Date(dateStr + 'T00:00:00');
+      const now = new Date(todayISO() + 'T00:00:00');
+      return Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+    }
+
+    function computeMetrics() {
+      const totalIncome = state.transactions
+        .filter(t => t.type === 'Income')
+        .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+
+      const totalExpenses = state.transactions
+        .filter(t => t.type === 'Expense')
+        .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+
+      const totalSavings = state.dreams
+        .reduce((sum, d) => sum + Number(d.savedAmount || 0), 0);
+
+      // Strict separation: Available Balance = Total Income - Total Savings - Total Expenses
+      const availableBalance = totalIncome - totalSavings - totalExpenses;
+
+      const currentMonthPrefix = todayISO().slice(0, 7);
+      const monthlyEarnings = state.transactions
+        .filter(t => t.type === 'Income' && (t.date || '').startsWith(currentMonthPrefix))
+        .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+
+      const completedOrders = state.projects.filter(p => p.paymentStatus === 'Paid').length;
+      const expectedUgcIncome = state.projects
+        .filter(p => p.paymentStatus !== 'Paid' && p.status !== 'Cancelled')
+        .reduce((sum, p) => sum + Number(p.price || 0), 0);
+
+      const paidUgcIncome = state.projects
+        .filter(p => p.paymentStatus === 'Paid')
+        .reduce((sum, p) => sum + Number(p.price || 0), 0);
+
+      let mainDream = state.dreams.find(d => d.isMain) || state.dreams[0] || null;
+      const remainingToGoal = mainDream ? Math.max(0, Number(mainDream.targetAmount) - Number(mainDream.savedAmount)) : 0;
+
+      let bestStreak = 0;
+      state.habits.forEach(h => {
+        const st = calculateHabitStreak(h);
+        if (st > bestStreak) bestStreak = st;
+      });
+
+      return {
+        totalEarnings: totalIncome,
+        totalIncome,
+        totalExpenses,
+        totalSavings,
+        availableBalance,
+        monthlyEarnings,
+        completedOrders,
+        expectedUgcIncome,
+        paidUgcIncome,
+        mainDream,
+        remainingToGoal,
+        bestStreak
+      };
+    }
+
+    function evaluateAchievements() {
+      const m = computeMetrics();
+      let newlyUnlocked = [];
+      ACHIEVEMENT_DEFS.forEach(def => {
+        if (!state.unlockedAchievements[def.id] && def.check(state, m)) {
+          state.unlockedAchievements[def.id] = todayISO();
+          newlyUnlocked.push(def.title);
+        }
+      });
+      if (newlyUnlocked.length > 0) {
+        setTimeout(() => {
+          showToast(`Achievement Unlocked: ${newlyUnlocked.join(', ')}`);
+        }, 250);
+      }
+    }
+
+    /* ==========================================================================
+       NAVIGATION & THEME
+       ========================================================================== */
+    function navigate(view) {
+      currentView = view;
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `view-${view}`);
+      });
+      toggleSidebar(false);
+      updateHeader();
+      renderCurrentView();
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('sidebarOverlay').classList.toggle('open', open);
+    }
+
+    function updateHeader() {
+      const titles = {
+        dashboard: state.settings.userName ? `Welcome back, ${state.settings.userName}!` : 'Welcome back!',
+        dreams: 'My Dreams',
+        ugc: 'UGC Studio',
+        finance: 'My Finance',
+        discipline: 'Discipline',
+        planner: 'My Planner',
+        achievements: 'Achievements',
+        vision: 'Vision Board',
+        review: 'Weekly Review',
+        settings: 'Settings'
+      };
+      document.getElementById('topbarTitle').textContent = titles[currentView] || 'DREAMVAULT';
+      const now = new Date();
+      document.getElementById('topbarSubtitle').textContent = now.toLocaleDateString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+
+      document.getElementById('navDreamsCount').textContent = state.dreams.length;
+      document.getElementById('navUgcCount').textContent = state.projects.filter(p => p.status !== 'Paid' && p.status !== 'Cancelled').length;
+      document.getElementById('navAchCount').textContent = `${Object.keys(state.unlockedAchievements).length}/${ACHIEVEMENT_DEFS.length}`;
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle('dark-mode', state.settings.theme === 'dark');
+    }
+
+    function previewTheme(val) {
+      document.body.classList.toggle('dark-mode', val === 'dark');
+    }
+
+    function renderCurrentView() {
+      updateHeader();
+      switch (currentView) {
+        case 'dashboard': renderDashboard(); break;
+        case 'dreams': renderDreamsView(); break;
+        case 'ugc': renderUgcView(); break;
+        case 'finance': renderFinanceView(); break;
+        case 'discipline': renderDisciplineView(); break;
+        case 'planner': renderPlannerView(); break;
+        case 'achievements': renderAchievementsView(); break;
+        case 'vision': renderVisionView(); break;
+        case 'review': renderReviewView(); break;
+        case 'settings': renderSettingsView(); break;
+      }
+    }
+
+    /* ==========================================================================
+       MODALS & NOTIFICATIONS
+       ========================================================================== */
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `<span style="color:var(--accent-gold);">✦</span><span>${escapeHTML(msg)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 220);
+      }, 3200);
+    }
+
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      const btn = document.getElementById('confirmActionBtn');
+      btn.onclick = () => {
+        closeModal('confirmModal');
+        onConfirm();
+      };
+      openModal('confirmModal');
+    }
+
+    /* ==========================================================================
+       1. DASHBOARD RENDERING
+       ========================================================================== */
+    function renderDashboard() {
+      const m = computeMetrics();
+      document.getElementById('dashTotalEarnings').textContent = formatMoney(m.totalEarnings);
+      document.getElementById('dashMonthlyEarnings').textContent = formatMoney(m.monthlyEarnings);
+      document.getElementById('dashTotalSavings').textContent = formatMoney(m.totalSavings);
+      document.getElementById('dashDreamsCount').textContent = state.dreams.length;
+      document.getElementById('dashAvailableBalance').textContent = formatMoney(m.availableBalance);
+      document.getElementById('dashRemainingGoal').textContent = formatMoney(m.remainingToGoal);
+      document.getElementById('dashCompletedOrders').textContent = m.completedOrders;
+
+      // Weekly Progress % (tasks + habits last 7 days)
+      const weeklyHabitPct = calculatePeriodHabitRate(7);
+      document.getElementById('dashWeeklyProgressBadge').textContent = `Weekly Discipline: ${weeklyHabitPct}%`;
+
+      // Main Dream Card
+      const dreamWrap = document.getElementById('dashMainDreamContainer');
+      if (!m.mainDream) {
+        dreamWrap.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">✦</div>
+            <h4>No Main Dream Selected Yet</h4>
+            <p>Create your first Dream Vault (MacBook, Travel, Personal Business) to track savings and countdowns here.</p>
+            <button class="btn btn-primary btn-sm" onclick="openDreamModal()">+ Create First Dream</button>
+          </div>
+        `;
+      } else {
+        const d = m.mainDream;
+        const pct = d.targetAmount > 0 ? Math.min(100, Math.round((d.savedAmount / d.targetAmount) * 100)) : 0;
+        const rem = Math.max(0, d.targetAmount - d.savedAmount);
+        const days = daysUntil(d.targetDate);
+        const countdownText = days === null ? '' : (days >= 0 ? `${days} days left` : 'Target date passed');
+        const imgUrl = d.image || getFallbackImage(d.title);
+
+        dreamWrap.innerHTML = `
+          <div class="main-dream-hero">
+            <img class="dream-hero-img" src="${escapeHTML(imgUrl)}" alt="${escapeHTML(d.title)}" onerror="this.src='${getFallbackImage(d.title)}'" />
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                <span class="badge badge-gold">MAIN DREAM</span>
+                <span style="font-size:12px; color:var(--text-secondary);">${countdownText}</span>
+              </div>
+              <h3 style="font-family:var(--font-serif); font-size:24px; font-weight:600; margin-bottom:4px;">${escapeHTML(d.title)}</h3>
+              <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">${escapeHTML(d.description || 'Dedicated vault for your primary milestone.')}</p>
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600; margin-bottom:6px;">
+                <span>Saved: ${formatMoney(d.savedAmount)}</span>
+                <span>${pct}% of ${formatMoney(d.targetAmount)}</span>
+              </div>
+              <div class="progress-track" style="margin-bottom:14px;">
+                <div class="progress-fill ${pct >= 100 ? 'completed' : ''}" style="width:${pct}%"></div>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                <span style="font-size:12.5px; color:var(--text-secondary);">Remaining: <strong>${formatMoney(rem)}</strong></span>
+                <button class="btn btn-gold btn-sm" onclick="openAllocateModal('${d.id}')">+ Add Savings</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Monthly Earnings Chart
+      renderSixMonthChart('dashMonthlyChart');
+
+      // Today's Focus (Tasks due today or incomplete Daily tasks)
+      const today = todayISO();
+      const focusTasks = state.tasks.filter(t => !t.completed && (t.date === today || t.horizon === 'Daily')).slice(0, 5);
+      const focusEl = document.getElementById('dashTodayFocusList');
+      if (focusTasks.length === 0) {
+        focusEl.innerHTML = `<div class="empty-state" style="padding:24px;"><p style="margin-bottom:10px;">No pending tasks for today.</p><button class="btn btn-secondary btn-sm" onclick="openTaskModal()">+ Add Focus Task</button></div>`;
+      } else {
+        focusEl.innerHTML = focusTasks.map(t => `
+          <div class="list-item">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <button class="checkbox-circle ${t.completed ? 'checked' : ''}" onclick="toggleTask('${t.id}')">${t.completed ? '✓' : ''}</button>
+              <div style="min-width:0;">
+                <div style="font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(t.title)}</div>
+                <div style="font-size:11.5px; color:var(--text-secondary);">${escapeHTML(t.category)} ${t.time ? '• ' + t.time : ''}</div>
+              </div>
+            </div>
+            <span class="badge ${t.priority === 'High' ? 'badge-danger' : 'badge-neutral'}">${escapeHTML(t.priority)}</span>
+          </div>
+        `).join('');
+      }
+
+      // Recent Transactions
+      const recentTx = [...state.transactions].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
+      const txEl = document.getElementById('dashRecentTxList');
+      if (recentTx.length === 0) {
+        txEl.innerHTML = `<div class="empty-state" style="padding:24px;"><p style="margin-bottom:10px;">No financial transactions recorded yet.</p><button class="btn btn-secondary btn-sm" onclick="openTransactionModal('Income')">+ Record Income</button></div>`;
+      } else {
+        txEl.innerHTML = recentTx.map(t => `
+          <div class="list-item">
+            <div style="min-width:0;">
+              <div style="font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(t.title)}</div>
+              <div style="font-size:11.5px; color:var(--text-secondary);">${escapeHTML(t.category)} • ${t.date}</div>
+            </div>
+            <strong style="color:${t.type === 'Income' ? 'var(--success)' : 'var(--text-primary)'}; white-space:nowrap;">
+              ${t.type === 'Income' ? '+' : '-'}${formatMoney(t.amount)}
+            </strong>
+          </div>
+        `).join('');
+      }
+
+      // Active UGC Projects
+      const activeUgc = state.projects.filter(p => p.status !== 'Cancelled').slice(0, 5);
+      const ugcEl = document.getElementById('dashUgcList');
+      if (activeUgc.length === 0) {
+        ugcEl.innerHTML = `<div class="empty-state" style="padding:24px;"><p style="margin-bottom:10px;">No UGC brand deals yet.</p><button class="btn btn-secondary btn-sm" onclick="openProjectModal()">+ Add Brand Deal</button></div>`;
+      } else {
+        ugcEl.innerHTML = activeUgc.map(p => `
+          <div class="list-item">
+            <div style="min-width:0;">
+              <div style="font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(p.brand)} — ${escapeHTML(p.title)}</div>
+              <div style="font-size:11.5px; color:var(--text-secondary);">Due ${p.deadline} • ${formatMoney(p.price)}</div>
+            </div>
+            <span class="badge ${p.paymentStatus === 'Paid' ? 'badge-success' : 'badge-gold'}">${escapeHTML(p.status)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderSixMonthChart(containerId) {
+      const el = document.getElementById(containerId);
+      const months = [];
+      const now = new Date();
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        const label = d.toLocaleDateString('en-US', { month: 'short' });
+        const inc = state.transactions.filter(t => t.type === 'Income' && (t.date || '').startsWith(key)).reduce((s, t) => s + Number(t.amount || 0), 0);
+        const exp = state.transactions.filter(t => t.type === 'Expense' && (t.date || '').startsWith(key)).reduce((s, t) => s + Number(t.amount || 0), 0);
+        months.push({ key, label, inc, exp });
+      }
+
+      const maxVal = Math.max(1000, ...months.map(m => Math.max(m.inc, m.exp)));
+
+      el.innerHTML = `
+        <div class="bar-chart">
+          ${months.map(m => {
+            const incH = Math.round((m.inc / maxVal) * 145);
+            const expH = Math.round((m.exp / maxVal) * 145);
+            return `
+              <div class="bar-col" title="${m.label}: Income ${formatMoney(m.inc)} | Expenses ${formatMoney(m.exp)}">
+                <div class="bar-pair">
+                  <div class="bar-stick" style="height:${Math.max(4, incH)}px;"></div>
+                  <div class="bar-stick expense" style="height:${Math.max(4, expH)}px;"></div>
+                </div>
+                <div class="bar-label">${m.label}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div style="display:flex; gap:16px; justify-content:flex-end; margin-top:10px; font-size:11.5px; color:var(--text-secondary);">
+          <span style="display:flex; align-items:center; gap:6px;"><i style="width:10px; height:10px; border-radius:2px; background:var(--accent-gold); display:inline-block;"></i> Income</span>
+          <span style="display:flex; align-items:center; gap:6px;"><i style="width:10px; height:10px; border-radius:2px; background:var(--text-secondary); opacity:0.45; display:inline-block;"></i> Expenses</span>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       2. MY DREAMS CRUD & ALLOCATION
+       ========================================================================== */
+    function openDreamModal(id = null) {
+      document.getElementById('dreamId').value = id || '';
+      if (id) {
+        const d = state.dreams.find(x => x.id === id);
+        if (!d) return;
+        document.getElementById('dreamModalTitle').textContent = 'Edit Dream Vault';
+        document.getElementById('dreamTitle').value = d.title;
+        document.getElementById('dreamTarget').value = d.targetAmount;
+        document.getElementById('dreamDate').value = d.targetDate || '';
+        document.getElementById('dreamImage').value = d.image || '';
+        document.getElementById('dreamDesc').value = d.description || '';
+        document.getElementById('dreamIsMain').checked = !!d.isMain;
+      } else {
+        document.getElementById('dreamModalTitle').textContent = 'Create Dream Vault';
+        document.getElementById('dreamTitle').value = '';
+        document.getElementById('dreamTarget').value = '';
+        const future = new Date();
+        future.setMonth(future.getMonth() + 3);
+        document.getElementById('dreamDate').value = future.toISOString().slice(0, 10);
+        document.getElementById('dreamImage').value = '';
+        document.getElementById('dreamDesc').value = '';
+        document.getElementById('dreamIsMain').checked = state.dreams.length === 0;
+      }
+      openModal('dreamModal');
+    }
+
+    function saveDream(e) {
+      e.preventDefault();
+      const id = document.getElementById('dreamId').value;
+      const title = document.getElementById('dreamTitle').value.trim();
+      const targetAmount = Math.max(1, Number(document.getElementById('dreamTarget').value));
+      const targetDate = document.getElementById('dreamDate').value;
+      const image = document.getElementById('dreamImage').value.trim();
+      const description = document.getElementById('dreamDesc').value.trim();
+      const isMain = document.getElementById('dreamIsMain').checked;
+
+      if (isMain) {
+        state.dreams.forEach(d => d.isMain = false);
+      }
+
+      if (id) {
+        const d = state.dreams.find(x => x.id === id);
+        if (d) {
+          Object.assign(d, { title, targetAmount, targetDate, image, description, isMain });
+        }
+        showToast('Dream updated.');
+      } else {
+        state.dreams.push({
+          id: uid(),
+          title,
+          targetAmount,
+          savedAmount: 0,
+          targetDate,
+          image,
+          description,
+          isMain
+        });
+        showToast('New Dream Vault created.');
+      }
+
+      saveState();
+      closeModal('dreamModal');
+      renderCurrentView();
+    }
+
+    function setMainDream(id) {
+      state.dreams.forEach(d => d.isMain = (d.id === id));
+      saveState();
+      renderCurrentView();
+      showToast('Main Dream updated.');
+    }
+
+    function deleteDream(id) {
+      const d = state.dreams.find(x => x.id === id);
+      if (!d) return;
+      openConfirm(
+        'Delete Dream Vault',
+        `Are you sure you want to delete "${d.title}"? Any saved funds (${formatMoney(d.savedAmount)}) will automatically return to your Available Balance.`,
+        () => {
+          state.dreams = state.dreams.filter(x => x.id !== id);
+          if (state.dreams.length > 0 && !state.dreams.some(x => x.isMain)) {
+            state.dreams[0].isMain = true;
+          }
+          saveState();
+          renderCurrentView();
+          showToast('Dream deleted and funds returned to Available Balance.');
+        }
+      );
+    }
+
+    function openAllocateModal(dreamId) {
+      const d = state.dreams.find(x => x.id === dreamId);
+      const m = computeMetrics();
+      if (!d) return;
+      document.getElementById('allocateDreamId').value = dreamId;
+      document.getElementById('allocDreamNameLabel').textContent = d.title;
+      document.getElementById('allocAvailLabel').textContent = formatMoney(m.availableBalance);
+      document.getElementById('allocateAmount').value = '';
+      openModal('allocateModal');
+    }
+
+    function submitAllocateFunds(e) {
+      e.preventDefault();
+      const dreamId = document.getElementById('allocateDreamId').value;
+      const amt = Number(document.getElementById('allocateAmount').value);
+      const m = computeMetrics();
+
+      if (amt <= 0) return;
+      if (amt > m.availableBalance) {
+        showToast('Insufficient Available Balance. Record income first.');
+        return;
+      }
+
+      const d = state.dreams.find(x => x.id === dreamId);
+      if (d) {
+        d.savedAmount = Number(d.savedAmount || 0) + amt;
+        saveState();
+        closeModal('allocateModal');
+        renderCurrentView();
+        showToast(`Added ${formatMoney(amt)} to "${d.title}"!`);
+      }
+    }
+
+    function renderDreamsView() {
+      const m = computeMetrics();
+      const filter = document.getElementById('dreamFilterStatus').value;
+
+      const totalTarget = state.dreams.reduce((s, d) => s + Number(d.targetAmount || 0), 0);
+      const achievedCount = state.dreams.filter(d => d.savedAmount >= d.targetAmount && d.targetAmount > 0).length;
+
+      document.getElementById('dreamsTotalTarget').textContent = formatMoney(totalTarget);
+      document.getElementById('dreamsTotalSaved').textContent = formatMoney(m.totalSavings);
+      document.getElementById('dreamsAvailBalance').textContent = formatMoney(m.availableBalance);
+      document.getElementById('dreamsAchievedCount').textContent = achievedCount;
+
+      let list = [...state.dreams];
+      if (filter === 'active') list = list.filter(d => d.savedAmount < d.targetAmount);
+      if (filter === 'achieved') list = list.filter(d => d.savedAmount >= d.targetAmount);
+
+      const grid = document.getElementById('dreamsGrid');
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <div class="empty-state-icon">✦</div>
+            <h4>Your Dream Vault is Ready</h4>
+            <p>Add goals like MacBook, iPhone, Travel, Education, or Personal Business and start funding them.</p>
+            <button class="btn btn-primary" onclick="openDreamModal()">+ Create First Dream</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(d => {
+        const pct = d.targetAmount > 0 ? Math.min(100, Math.round((d.savedAmount / d.targetAmount) * 100)) : 0;
+        const rem = Math.max(0, d.targetAmount - d.savedAmount);
+        const achieved = d.savedAmount >= d.targetAmount && d.targetAmount > 0;
+        const days = daysUntil(d.targetDate);
+        const img = d.image || getFallbackImage(d.title);
+
+        return `
+          <div class="dream-card ${d.isMain ? 'is-main' : ''}">
+            <div class="dream-img-wrap">
+              <img src="${escapeHTML(img)}" alt="${escapeHTML(d.title)}" onerror="this.src='${getFallbackImage(d.title)}'" />
+              <div class="dream-badges-overlay">
+                <div>
+                  ${d.isMain ? '<span class="badge badge-gold" style="background:var(--text-primary); color:#fff;">★ Main Dream</span>' : ''}
+                  ${achieved ? '<span class="badge badge-success" style="background:var(--success); color:#fff;">✓ Achieved</span>' : ''}
+                </div>
+                ${days !== null ? `<span class="badge badge-neutral" style="background:rgba(255,255,255,0.92); color:#302820;">${days >= 0 ? days + 'd left' : 'Target date'}</span>` : ''}
+              </div>
+            </div>
+            <div class="dream-body">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                  <h3 style="font-size:17px; font-weight:700;">${escapeHTML(d.title)}</h3>
+                  <span style="font-weight:700; color:var(--accent-gold);">${pct}%</span>
+                </div>
+                <p style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">${escapeHTML(d.description || 'Target date: ' + (d.targetDate || 'Flexible'))}</p>
+              </div>
+
+              <div class="progress-track">
+                <div class="progress-fill ${achieved ? 'completed' : ''}" style="width:${pct}%"></div>
+              </div>
+
+              <div class="dream-amounts">
+                <div class="dream-amt-item">
+                  <span>Saved</span>
+                  <strong>${formatMoney(d.savedAmount)}</strong>
+                </div>
+                <div class="dream-amt-item">
+                  <span>Target</span>
+                  <strong>${formatMoney(d.targetAmount)}</strong>
+                </div>
+                <div class="dream-amt-item">
+                  <span>Remaining</span>
+                  <strong>${formatMoney(rem)}</strong>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:8px; margin-top:auto; padding-top:4px;">
+                <button class="btn btn-gold btn-sm" style="flex:1;" onclick="openAllocateModal('${d.id}')">+ Add Money</button>
+                ${!d.isMain ? `<button class="btn btn-secondary btn-sm" onclick="setMainDream('${d.id}')" title="Set as Main Dream">★</button>` : ''}
+                <button class="btn btn-secondary btn-sm" onclick="openDreamModal('${d.id}')" title="Edit">✎</button>
+                <button class="btn btn-ghost btn-sm" onclick="deleteDream('${d.id}')" title="Delete">✕</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       3. UGC STUDIO & BRAND CRM
+       ========================================================================== */
+    function openProjectModal(id = null) {
+      document.getElementById('projId').value = id || '';
+      if (id) {
+        const p = state.projects.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById('projectModalTitle').textContent = 'Edit UGC Project';
+        document.getElementById('projBrand').value = p.brand;
+        document.getElementById('projTitle').value = p.title;
+        document.getElementById('projType').value = p.contentType || '';
+        document.getElementById('projPrice').value = p.price;
+        document.getElementById('projOrderDate').value = p.orderDate;
+        document.getElementById('projDeadline').value = p.deadline;
+        document.getElementById('projStatus').value = p.status;
+        document.getElementById('projPaymentStatus').value = p.paymentStatus;
+        document.getElementById('projDesc').value = p.description || '';
+      } else {
+        document.getElementById('projectModalTitle').textContent = 'New UGC Project';
+        document.getElementById('projBrand').value = '';
+        document.getElementById('projTitle').value = '';
+        document.getElementById('projType').value = 'Reels / TikTok';
+        document.getElementById('projPrice').value = '';
+        document.getElementById('projOrderDate').value = todayISO();
+        const dl = new Date(); dl.setDate(dl.getDate() + 5);
+        document.getElementById('projDeadline').value = dl.toISOString().slice(0, 10);
+        document.getElementById('projStatus').value = 'In Progress';
+        document.getElementById('projPaymentStatus').value = 'Unpaid';
+        document.getElementById('projDesc').value = '';
+      }
+      openModal('projectModal');
+    }
+
+    function syncPaymentWithStatus() {
+      const st = document.getElementById('projStatus').value;
+      if (st === 'Paid') document.getElementById('projPaymentStatus').value = 'Paid';
+    }
+
+    function syncStatusWithPayment() {
+      const pay = document.getElementById('projPaymentStatus').value;
+      if (pay === 'Paid') document.getElementById('projStatus').value = 'Paid';
+    }
+
+    function saveProject(e) {
+      e.preventDefault();
+      const id = document.getElementById('projId').value;
+      const brand = document.getElementById('projBrand').value.trim();
+      const title = document.getElementById('projTitle').value.trim();
+      const contentType = document.getElementById('projType').value.trim();
+      const price = Math.max(0, Number(document.getElementById('projPrice').value));
+      const orderDate = document.getElementById('projOrderDate').value;
+      const deadline = document.getElementById('projDeadline').value;
+      let status = document.getElementById('projStatus').value;
+      let paymentStatus = document.getElementById('projPaymentStatus').value;
+      const description = document.getElementById('projDesc').value.trim();
+
+      if (status === 'Paid') paymentStatus = 'Paid';
+      if (paymentStatus === 'Paid' && status !== 'Paid') status = 'Paid';
+
+      let projectObj;
+      if (id) {
+        projectObj = state.projects.find(x => x.id === id);
+        if (projectObj) {
+          Object.assign(projectObj, { brand, title, contentType, price, orderDate, deadline, status, paymentStatus, description });
+        }
+      } else {
+        projectObj = {
+          id: uid(),
+          brand,
+          title,
+          contentType,
+          price,
+          orderDate,
+          deadline,
+          status,
+          paymentStatus,
+          description,
+          linkedTxId: null
+        };
+        state.projects.unshift(projectObj);
+      }
+
+      // Automatic Financial Integration: Only Paid orders count as Real Earnings (no double counting)
+      if (projectObj.paymentStatus === 'Paid' && projectObj.price > 0) {
+        if (!projectObj.linkedTxId) {
+          const txId = uid();
+          projectObj.linkedTxId = txId;
+          state.transactions.unshift({
+            id: txId,
+            title: `UGC: ${projectObj.brand} — ${projectObj.title}`,
+            amount: projectObj.price,
+            date: todayISO(),
+            category: 'UGC Earnings',
+            type: 'Income',
+            comment: `Paid UGC order (${projectObj.contentType || 'Video'})`,
+            linkedProjectId: projectObj.id
+          });
+          showToast(`Payment of ${formatMoney(projectObj.price)} recorded in Earnings!`);
+        } else {
+          const existingTx = state.transactions.find(t => t.id === projectObj.linkedTxId);
+          if (existingTx) {
+            existingTx.amount = projectObj.price;
+            existingTx.title = `UGC: ${projectObj.brand} — ${projectObj.title}`;
+          }
+        }
+      } else if (projectObj.paymentStatus !== 'Paid' && projectObj.linkedTxId) {
+        // If changed back from Paid to Unpaid, remove linked income transaction to avoid phantom earnings
+        state.transactions = state.transactions.filter(t => t.id !== projectObj.linkedTxId);
+        projectObj.linkedTxId = null;
+      }
+
+      saveState();
+      closeModal('projectModal');
+      renderCurrentView();
+      if (projectObj.paymentStatus !== 'Paid') {
+        showToast('UGC project saved (counted in Expected Income).');
+      }
+    }
+
+    function markProjectPaid(id) {
+      const p = state.projects.find(x => x.id === id);
+      if (!p || p.paymentStatus === 'Paid') return;
+      p.paymentStatus = 'Paid';
+      p.status = 'Paid';
+      if (!p.linkedTxId && p.price > 0) {
+        const txId = uid();
+        p.linkedTxId = txId;
+        state.transactions.unshift({
+          id: txId,
+          title: `UGC: ${p.brand} — ${p.title}`,
+          amount: p.price,
+          date: todayISO(),
+          category: 'UGC Earnings',
+          type: 'Income',
+          comment: 'Paid UGC collaboration',
+          linkedProjectId: p.id
+        });
+      }
+      saveState();
+      renderCurrentView();
+      showToast(`Order marked Paid! +${formatMoney(p.price)} added to Total Earnings.`);
+    }
+
+    function deleteProject(id) {
+      openConfirm('Delete UGC Project', 'Remove this project from your UGC Studio?', () => {
+        state.projects = state.projects.filter(p => p.id !== id);
+        saveState();
+        renderCurrentView();
+        showToast('UGC project deleted.');
+      });
+    }
+
+    function openBrandModal() {
+      document.getElementById('brandName').value = '';
+      document.getElementById('brandNiche').value = '';
+      document.getElementById('brandContact').value = '';
+      openModal('brandModal');
+    }
+
+    function saveBrand(e) {
+      e.preventDefault();
+      state.brands.unshift({
+        id: uid(),
+        name: document.getElementById('brandName').value.trim(),
+        niche: document.getElementById('brandNiche').value.trim(),
+        status: document.getElementById('brandStatus').value,
+        contact: document.getElementById('brandContact').value.trim()
+      });
+      saveState();
+      closeModal('brandModal');
+      renderUgcView();
+      showToast('Brand added to CRM database.');
+    }
+
+    function deleteBrand(id) {
+      state.brands = state.brands.filter(b => b.id !== id);
+      saveState();
+      renderUgcView();
+    }
+
+    function openCalculatorModal() {
+      recalcUgcPrice();
+      openModal('calcModal');
+    }
+
+    function recalcUgcPrice() {
+      const base = Number(document.getElementById('calcBaseRate').value) || 0;
+      const count = Math.max(1, Number(document.getElementById('calcVideoCount').value) || 1);
+      const hooks = Math.max(0, Number(document.getElementById('calcHooks').value) || 0);
+      const usage = Number(document.getElementById('calcUsage').value) || 0;
+      const raw = document.getElementById('calcRaw').checked;
+
+      let subtotal = base * count;
+      subtotal += base * 0.2 * hooks;
+      let total = subtotal * (1 + usage + (raw ? 0.25 : 0));
+      document.getElementById('calcTotalOutput').textContent = formatMoney(total);
+    }
+
+    function renderUgcView() {
+      const m = computeMetrics();
+      const filter = document.getElementById('ugcStatusFilter').value;
+
+      document.getElementById('ugcPaidTotal').textContent = formatMoney(m.paidUgcIncome);
+      document.getElementById('ugcExpectedTotal').textContent = formatMoney(m.expectedUgcIncome);
+      document.getElementById('ugcCompletedCount').textContent = m.completedOrders;
+      document.getElementById('ugcActiveCount').textContent = state.projects.filter(p => p.status !== 'Paid' && p.status !== 'Cancelled').length;
+
+      let projects = [...state.projects];
+      if (filter !== 'all') projects = projects.filter(p => p.status === filter);
+
+      const wrap = document.getElementById('ugcProjectsTableWrap');
+      if (projects.length === 0) {
+        wrap.innerHTML = `<div class="empty-state"><h4>No UGC Projects Found</h4><p>Track your brand deals, filming stages, deadlines, and payouts in one studio.</p><button class="btn btn-primary btn-sm" onclick="openProjectModal()">+ Add First Project</button></div>`;
+      } else {
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Brand & Project</th>
+                <th>Type</th>
+                <th>Deadline</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Payment</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${projects.map(p => {
+                const dLeft = daysUntil(p.deadline);
+                const deadlineNote = p.status === 'Paid' ? '' : (dLeft < 0 ? `<span style="color:var(--danger); font-size:11px;">(Overdue)</span>` : `<span style="color:var(--text-secondary); font-size:11px;">(${dLeft}d)</span>`);
+                return `
+                  <tr>
+                    <td>
+                      <strong>${escapeHTML(p.brand)}</strong>
+                      <div style="font-size:12px; color:var(--text-secondary);">${escapeHTML(p.title)}</div>
+                    </td>
+                    <td>${escapeHTML(p.contentType || '—')}</td>
+                    <td>${p.deadline} ${deadlineNote}</td>
+                    <td><strong>${formatMoney(p.price)}</strong></td>
+                    <td><span class="badge ${p.status === 'Paid' ? 'badge-success' : (p.status === 'Cancelled' ? 'badge-danger' : 'badge-gold')}">${escapeHTML(p.status)}</span></td>
+                    <td><span class="badge ${p.paymentStatus === 'Paid' ? 'badge-success' : 'badge-warning'}">${p.paymentStatus === 'Paid' ? 'Paid' : 'Expected'}</span></td>
+                    <td style="text-align:right; white-space:nowrap;">
+                      ${p.paymentStatus !== 'Paid' && p.status !== 'Cancelled' ? `<button class="btn btn-gold btn-sm" onclick="markProjectPaid('${p.id}')">Mark Paid</button>` : ''}
+                      <button class="btn btn-ghost btn-sm" onclick="openProjectModal('${p.id}')">✎</button>
+                      <button class="btn btn-ghost btn-sm" onclick="deleteProject('${p.id}')">✕</button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      // Brands Table
+      const bWrap = document.getElementById('ugcBrandsTableWrap');
+      if (state.brands.length === 0) {
+        bWrap.innerHTML = `<div class="empty-state" style="padding:26px;"><p style="margin-bottom:8px;">Build your roster of potential brands and PR managers.</p><button class="btn btn-secondary btn-sm" onclick="openBrandModal()">+ Add Brand</button></div>`;
+      } else {
+        bWrap.innerHTML = `
+          <table>
+            <thead>
+              <tr><th>Brand</th><th>Niche</th><th>Contact</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+              ${state.brands.map(b => `
+                <tr>
+                  <td><strong>${escapeHTML(b.name)}</strong></td>
+                  <td>${escapeHTML(b.niche || '—')}</td>
+                  <td>${escapeHTML(b.contact || '—')}</td>
+                  <td><span class="badge badge-neutral">${escapeHTML(b.status)}</span></td>
+                  <td style="text-align:right;"><button class="btn btn-ghost btn-sm" onclick="deleteBrand('${b.id}')">✕</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+    }
+
+    /* ==========================================================================
+       4. MY FINANCE & EARNINGS CALENDAR
+       ========================================================================== */
+    function openTransactionModal(defaultType = 'Income', editId = null) {
+      document.getElementById('txId').value = editId || '';
+      const dreamSel = document.getElementById('txSaveDreamId');
+      dreamSel.innerHTML = state.dreams.length === 0
+        ? '<option value="">No Dream Vaults yet</option>'
+        : state.dreams.map(d => `<option value="${d.id}">${escapeHTML(d.title)}</option>`).join('');
+
+      if (editId) {
+        const tx = state.transactions.find(t => t.id === editId);
+        if (!tx) return;
+        document.getElementById('txModalTitle').textContent = 'Edit Transaction';
+        document.getElementById('txType').value = tx.type;
+        document.getElementById('txAmount').value = tx.amount;
+        document.getElementById('txTitle').value = tx.title;
+        document.getElementById('txCategory').value = tx.category;
+        document.getElementById('txDate').value = tx.date;
+        document.getElementById('txComment').value = tx.comment || '';
+        document.getElementById('txSaveAmount').value = 0;
+      } else {
+        document.getElementById('txModalTitle').textContent = defaultType === 'Income' ? 'Add Income' : 'Add Expense';
+        document.getElementById('txType').value = defaultType;
+        document.getElementById('txAmount').value = '';
+        document.getElementById('txTitle').value = '';
+        document.getElementById('txCategory').value = defaultType === 'Income' ? 'UGC Earnings' : 'Personal Expenses';
+        document.getElementById('txDate').value = todayISO();
+        document.getElementById('txComment').value = '';
+        document.getElementById('txSaveAmount').value = '';
+      }
+      toggleSavingsAllocationField();
+      openModal('txModal');
+    }
+
+    function toggleSavingsAllocationField() {
+      const type = document.getElementById('txType').value;
+      const isEdit = !!document.getElementById('txId').value;
+      document.getElementById('txSavingsBox').style.display = (type === 'Income' && !isEdit) ? 'block' : 'none';
+    }
+
+    function saveTransaction(e) {
+      e.preventDefault();
+      const id = document.getElementById('txId').value;
+      const type = document.getElementById('txType').value;
+      const amount = Math.max(1, Number(document.getElementById('txAmount').value));
+      const title = document.getElementById('txTitle').value.trim();
+      const category = document.getElementById('txCategory').value;
+      const date = document.getElementById('txDate').value;
+      const comment = document.getElementById('txComment').value.trim();
+
+      if (id) {
+        const tx = state.transactions.find(t => t.id === id);
+        if (tx) {
+          Object.assign(tx, { type, amount, title, category, date, comment });
+        }
+        showToast('Transaction updated.');
+      } else {
+        state.transactions.unshift({
+          id: uid(),
+          type,
+          amount,
+          title,
+          category,
+          date,
+          comment
+        });
+
+        // If Income and user specifies savings amount to deposit into a Dream Vault
+        if (type === 'Income') {
+          const saveAmt = Math.max(0, Number(document.getElementById('txSaveAmount').value) || 0);
+          const dreamId = document.getElementById('txSaveDreamId').value;
+          if (saveAmt > 0 && dreamId) {
+            const actualSave = Math.min(saveAmt, amount);
+            const dream = state.dreams.find(d => d.id === dreamId);
+            if (dream) {
+              dream.savedAmount = Number(dream.savedAmount || 0) + actualSave;
+              showToast(`Income added & ${formatMoney(actualSave)} saved to "${dream.title}"!`);
+            }
+          } else {
+            showToast('Income recorded.');
+          }
+        } else {
+          showToast('Expense recorded.');
+        }
+      }
+
+      saveState();
+      closeModal('txModal');
+      renderCurrentView();
+    }
+
+    function deleteTransaction(id) {
+      openConfirm('Delete Transaction', 'Are you sure you want to delete this transaction? Balances will recalculate automatically.', () => {
+        state.transactions = state.transactions.filter(t => t.id !== id);
+        saveState();
+        renderCurrentView();
+        showToast('Transaction removed.');
+      });
+    }
+
+    function changeCalendarMonth(delta) {
+      calendarViewDate = new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() + delta, 1);
+      renderEarningsCalendar();
+    }
+
+    function renderEarningsCalendar() {
+      const year = calendarViewDate.getFullYear();
+      const month = calendarViewDate.getMonth();
+      const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
+      document.getElementById('calMonthLabel').textContent = calendarViewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      const firstDay = new Date(year, month, 1).getDay(); // 0 Sun .. 6 Sat
+      const startOffset = (firstDay + 6) % 7; // Monday first
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      const dailyIncome = {};
+      state.transactions.forEach(t => {
+        if (t.type === 'Income' && (t.date || '').startsWith(monthPrefix)) {
+          const dayNum = parseInt(t.date.slice(8, 10), 10);
+          dailyIncome[dayNum] = (dailyIncome[dayNum] || 0) + Number(t.amount || 0);
+        }
+      });
+
+      const headers = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      let html = `<div class="calendar-grid">`;
+      headers.forEach(h => html += `<div class="cal-head">${h}</div>`);
+      for (let i = 0; i < startOffset; i++) {
+        html += `<div class="cal-cell empty"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const inc = dailyIncome[d] || 0;
+        html += `
+          <div class="cal-cell ${inc > 0 ? 'has-income' : ''}">
+            <span style="font-weight:600; color:var(--text-secondary);">${d}</span>
+            ${inc > 0 ? `<strong style="font-size:10.5px; color:var(--success);">+${Math.round(inc / 1000)}k</strong>` : ''}
+          </div>
+        `;
+      }
+      html += `</div>`;
+      document.getElementById('earningsCalendarContainer').innerHTML = html;
+    }
+
+    function renderFinanceView() {
+      const m = computeMetrics();
+      document.getElementById('finTotalIncome').textContent = formatMoney(m.totalIncome);
+      document.getElementById('finTotalSavings').textContent = formatMoney(m.totalSavings);
+      document.getElementById('finTotalExpenses').textContent = formatMoney(m.totalExpenses);
+      document.getElementById('finAvailableBalance').textContent = formatMoney(m.availableBalance);
+
+      renderSixMonthChart('finCashflowChart');
+      renderEarningsCalendar();
+
+      const fType = document.getElementById('finFilterType').value;
+      const fCat = document.getElementById('finFilterCategory').value;
+      const fMonth = document.getElementById('finFilterMonth').value;
+
+      let list = [...state.transactions].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      if (fType !== 'all') list = list.filter(t => t.type === fType);
+      if (fCat !== 'all') list = list.filter(t => t.category === fCat);
+      if (fMonth) list = list.filter(t => (t.date || '').startsWith(fMonth));
+
+      const wrap = document.getElementById('financeTxTableWrap');
+      if (list.length === 0) {
+        wrap.innerHTML = `<div class="empty-state"><h4>No Transactions Match Filter</h4><p>Record your income or expenses to see real-time cash flow analytics.</p></div>`;
+        return;
+      }
+
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Title & Comment</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th style="text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(t => `
+              <tr>
+                <td style="white-space:nowrap;">${t.date}</td>
+                <td>
+                  <strong>${escapeHTML(t.title)}</strong>
+                  ${t.comment ? `<div style="font-size:12px; color:var(--text-secondary);">${escapeHTML(t.comment)}</div>` : ''}
+                </td>
+                <td><span class="badge badge-neutral">${escapeHTML(t.category)}</span></td>
+                <td><span class="badge ${t.type === 'Income' ? 'badge-success' : 'badge-danger'}">${t.type}</span></td>
+                <td><strong style="color:${t.type === 'Income' ? 'var(--success)' : 'var(--text-primary)'};">${t.type === 'Income' ? '+' : '-'}${formatMoney(t.amount)}</strong></td>
+                <td style="text-align:right; white-space:nowrap;">
+                  <button class="btn btn-ghost btn-sm" onclick="openTransactionModal('${t.type}', '${t.id}')">✎</button>
+                  <button class="btn btn-ghost btn-sm" onclick="deleteTransaction('${t.id}')">✕</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    /* ==========================================================================
+       5. DISCIPLINE & HABIT TRACKER
+       ========================================================================== */
+    function openHabitModal(id = null) {
+      document.getElementById('habitId').value = id || '';
+      if (id) {
+        const h = state.habits.find(x => x.id === id);
+        if (!h) return;
+        document.getElementById('habitModalTitle').textContent = 'Edit Habit';
+        document.getElementById('habitName').value = h.name;
+        document.getElementById('habitCategory').value = h.category || 'Language & Study';
+      } else {
+        document.getElementById('habitModalTitle').textContent = 'New Daily Habit';
+        document.getElementById('habitName').value = '';
+      }
+      openModal('habitModal');
+    }
+
+    function saveHabit(e) {
+      e.preventDefault();
+      const id = document.getElementById('habitId').value;
+      const name = document.getElementById('habitName').value.trim();
+      const category = document.getElementById('habitCategory').value;
+
+      if (id) {
+        const h = state.habits.find(x => x.id === id);
+        if (h) Object.assign(h, { name, category });
+      } else {
+        state.habits.push({ id: uid(), name, category, completedDates: {} });
+      }
+      saveState();
+      closeModal('habitModal');
+      renderDisciplineView();
+      showToast('Habit saved.');
+    }
+
+    function seedStarterHabits() {
+      const defaults = [
+        { name: 'English Learning', category: 'Language & Study' },
+        { name: 'Chinese Learning', category: 'Language & Study' },
+        { name: 'Programming', category: 'Language & Study' },
+        { name: 'UGC Work', category: 'Career & UGC' },
+        { name: 'Reading', category: 'Mindset & Planning' },
+        { name: 'Daily Planning', category: 'Mindset & Planning' }
+      ];
+      defaults.forEach(item => {
+        if (!state.habits.some(h => h.name.toLowerCase() === item.name.toLowerCase())) {
+          state.habits.push({ id: uid(), name: item.name, category: item.category, completedDates: {} });
+        }
+      });
+      saveState();
+      renderDisciplineView();
+      showToast('Core discipline rituals added!');
+    }
+
+    function toggleHabitDay(habitId, dateStr) {
+      const h = state.habits.find(x => x.id === habitId);
+      if (!h) return;
+      if (!h.completedDates) h.completedDates = {};
+      if (h.completedDates[dateStr]) {
+        delete h.completedDates[dateStr];
+      } else {
+        h.completedDates[dateStr] = true;
+      }
+      saveState();
+      renderDisciplineView();
+    }
+
+    function deleteHabit(id) {
+      openConfirm('Remove Habit', 'Delete this habit from your tracker?', () => {
+        state.habits = state.habits.filter(h => h.id !== id);
+        saveState();
+        renderDisciplineView();
+      });
+    }
+
+    function calculateHabitStreak(habit) {
+      if (!habit || !habit.completedDates) return 0;
+      let streak = 0;
+      const cursor = new Date(todayISO() + 'T00:00:00');
+      // If today is not yet checked, check starting from yesterday so active streaks stay alive
+      const todayKey = todayISO();
+      if (!habit.completedDates[todayKey]) {
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      while (true) {
+        const key = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, '0')}-${String(cursor.getDate()).padStart(2, '0')}`;
+        if (habit.completedDates[key]) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function calculatePeriodHabitRate(daysCount) {
+      if (state.habits.length === 0) return 0;
+      const dates = [];
+      for (let i = 0; i < daysCount; i++) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        dates.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
+      }
+      let totalPossible = state.habits.length * daysCount;
+      let totalDone = 0;
+      state.habits.forEach(h => {
+        dates.forEach(dt => {
+          if (h.completedDates && h.completedDates[dt]) totalDone++;
+        });
+      });
+      return totalPossible > 0 ? Math.round((totalDone / totalPossible) * 100) : 0;
+    }
+
+    function renderDisciplineView() {
+      const today = todayISO();
+      const todayDone = state.habits.filter(h => h.completedDates && h.completedDates[today]).length;
+      const todayPct = state.habits.length > 0 ? Math.round((todayDone / state.habits.length) * 100) : 0;
+      const m = computeMetrics();
+
+      document.getElementById('habTodayRate').textContent = `${todayPct}%`;
+      document.getElementById('habTodayFraction').textContent = `${todayDone} of ${state.habits.length} completed today`;
+      document.getElementById('habWeeklyRate').textContent = `${calculatePeriodHabitRate(7)}%`;
+      document.getElementById('habMonthlyRate').textContent = `${calculatePeriodHabitRate(30)}%`;
+      document.getElementById('habBestStreak').textContent = `${m.bestStreak} days`;
+
+      const container = document.getElementById('habitsListContainer');
+      if (state.habits.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h4>Build Your Daily Discipline System</h4>
+            <p>Track English, Chinese, Programming, UGC Work, Reading, and Exercise with positive streak momentum.</p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-secondary" onclick="seedStarterHabits()">Load Recommended Habits</button>
+              <button class="btn btn-primary" onclick="openHabitModal()">+ Create Custom Habit</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Last 7 days array
+      const last7 = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        last7.push({
+          iso: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+          dayName: d.toLocaleDateString('en-US', { weekday: 'short' }),
+          dayNum: d.getDate()
+        });
+      }
+
+      container.innerHTML = state.habits.map(h => {
+        const streak = calculateHabitStreak(h);
+        return `
+          <div class="habit-row">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <strong style="font-size:15px;">${escapeHTML(h.name)}</strong>
+              </div>
+              <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+                ${escapeHTML(h.category)} • <span style="color:var(--accent-gold); font-weight:600;">${streak} day streak</span>
+              </div>
+            </div>
+
+            <div class="habit-days">
+              ${last7.map(day => {
+                const checked = !!(h.completedDates && h.completedDates[day.iso]);
+                const isToday = day.iso === today;
+                return `
+                  <button class="habit-day-btn ${checked ? 'checked' : ''} ${isToday ? 'today' : ''}" onclick="toggleHabitDay('${h.id}', '${day.iso}')">
+                    <span>${day.dayName}</span>
+                    <strong>${checked ? '✓' : day.dayNum}</strong>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:6px;">
+              <button class="btn btn-ghost btn-sm" onclick="openHabitModal('${h.id}')">✎</button>
+              <button class="btn btn-ghost btn-sm" onclick="deleteHabit('${h.id}')">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       6. MY PLANNER
+       ========================================================================== */
+    function openTaskModal(id = null) {
+      document.getElementById('taskId').value = id || '';
+      if (id) {
+        const t = state.tasks.find(x => x.id === id);
+        if (!t) return;
+        document.getElementById('taskModalTitle').textContent = 'Edit Planner Item';
+        document.getElementById('taskTitle').value = t.title;
+        document.getElementById('taskHorizon').value = t.horizon || 'Daily';
+        document.getElementById('taskCategory').value = t.category;
+        document.getElementById('taskDate').value = t.date;
+        document.getElementById('taskTime').value = t.time || '';
+        document.getElementById('taskPriority').value = t.priority;
+        document.getElementById('taskDesc').value = t.description || '';
+      } else {
+        document.getElementById('taskModalTitle').textContent = 'New Planner Item';
+        document.getElementById('taskTitle').value = '';
+        document.getElementById('taskHorizon').value = 'Daily';
+        document.getElementById('taskCategory').value = 'UGC Work';
+        document.getElementById('taskDate').value = todayISO();
+        document.getElementById('taskTime').value = '';
+        document.getElementById('taskPriority').value = 'Medium';
+        document.getElementById('taskDesc').value = '';
+      }
+      openModal('taskModal');
+    }
+
+    function saveTask(e) {
+      e.preventDefault();
+      const id = document.getElementById('taskId').value;
+      const payload = {
+        title: document.getElementById('taskTitle').value.trim(),
+        horizon: document.getElementById('taskHorizon').value,
+        category: document.getElementById('taskCategory').value,
+        date: document.getElementById('taskDate').value,
+        time: document.getElementById('taskTime').value,
+        priority: document.getElementById('taskPriority').value,
+        description: document.getElementById('taskDesc').value.trim()
+      };
+
+      if (id) {
+        const t = state.tasks.find(x => x.id === id);
+        if (t) Object.assign(t, payload);
+      } else {
+        state.tasks.unshift({ id: uid(), ...payload, completed: false, completedDate: null });
+      }
+      saveState();
+      closeModal('taskModal');
+      renderCurrentView();
+      showToast('Task saved to planner.');
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.completed = !t.completed;
+      t.completedDate = t.completed ? todayISO() : null;
+      saveState();
+      renderCurrentView();
+      if (t.completed) showToast('Task completed!');
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      saveState();
+      renderPlannerView();
+    }
+
+    function setPlannerHorizon(horizon, btn) {
+      plannerHorizonFilter = horizon;
+      document.querySelectorAll('.planner-tab').forEach(b => b.classList.remove('btn-primary'));
+      btn.classList.add('btn-primary');
+      renderPlannerView();
+    }
+
+    function renderPlannerView() {
+      const search = (document.getElementById('plannerSearch').value || '').toLowerCase();
+      const cat = document.getElementById('plannerCatFilter').value;
+      const st = document.getElementById('plannerStatusFilter').value;
+
+      let list = [...state.tasks];
+      if (plannerHorizonFilter !== 'all') list = list.filter(t => t.horizon === plannerHorizonFilter);
+      if (cat !== 'all') list = list.filter(t => t.category === cat);
+      if (st === 'upcoming') list = list.filter(t => !t.completed);
+      if (st === 'completed') list = list.filter(t => t.completed);
+      if (search) list = list.filter(t => t.title.toLowerCase().includes(search) || (t.description || '').toLowerCase().includes(search));
+
+      const container = document.getElementById('plannerListContainer');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state"><h4>No Tasks Found</h4><p>Plan your daily execution, weekly sprints, and monthly objectives.</p><button class="btn btn-primary btn-sm" onclick="openTaskModal()">+ Add Task</button></div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(t => `
+        <div class="list-item" style="opacity:${t.completed ? '0.6' : '1'};">
+          <div style="display:flex; align-items:flex-start; gap:12px; min-width:0; flex:1;">
+            <button class="checkbox-circle ${t.completed ? 'checked' : ''}" style="margin-top:2px;" onclick="toggleTask('${t.id}')">${t.completed ? '✓' : ''}</button>
+            <div style="min-width:0; flex:1;">
+              <div style="font-weight:600; text-decoration:${t.completed ? 'line-through' : 'none'};">${escapeHTML(t.title)}</div>
+              ${t.description ? `<div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">${escapeHTML(t.description)}</div>` : ''}
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                <span class="badge badge-neutral">${escapeHTML(t.horizon)}</span>
+                <span class="badge badge-gold">${escapeHTML(t.category)}</span>
+                <span style="font-size:12px; color:var(--text-secondary);">📅 ${t.date} ${t.time ? '⏰ ' + t.time : ''}</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="badge ${t.priority === 'High' ? 'badge-danger' : (t.priority === 'Medium' ? 'badge-warning' : 'badge-neutral')}">${t.priority}</span>
+            <button class="btn btn-ghost btn-sm" onclick="openTaskModal('${t.id}')">✎</button>
+            <button class="btn btn-ghost btn-sm" onclick="deleteTask('${t.id}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ==========================================================================
+       7. ACHIEVEMENTS
+       ========================================================================== */
+    function renderAchievementsView() {
+      evaluateAchievements();
+      const unlockedCount = Object.keys(state.unlockedAchievements).length;
+      document.getElementById('achSummaryBadge').textContent = `${unlockedCount} of ${ACHIEVEMENT_DEFS.length} Unlocked`;
+
+      document.getElementById('achievementsGrid').innerHTML = ACHIEVEMENT_DEFS.map(def => {
+        const unlockedDate = state.unlockedAchievements[def.id];
+        return `
+          <div class="achievement-card ${unlockedDate ? 'unlocked' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="ach-icon">★</div>
+              <span class="badge ${unlockedDate ? 'badge-gold' : 'badge-neutral'}">${unlockedDate ? 'Unlocked ' + unlockedDate : 'Locked'}</span>
+            </div>
+            <div>
+              <h4 style="font-size:15.5px; font-weight:700; margin-bottom:4px;">${escapeHTML(def.title)}</h4>
+              <p style="font-size:12.5px; color:var(--text-secondary);">${escapeHTML(def.desc)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       8. VISION BOARD
+       ========================================================================== */
+    function openVisionModal(id = null) {
+      document.getElementById('visionId').value = id || '';
+      if (id) {
+        const v = state.vision.find(x => x.id === id);
+        if (!v) return;
+        document.getElementById('visionModalTitle').textContent = 'Edit Vision Card';
+        document.getElementById('visionTitle').value = v.title;
+        document.getElementById('visionCategory').value = v.category;
+        document.getElementById('visionImage').value = v.image || '';
+        document.getElementById('visionDesc').value = v.description || '';
+      } else {
+        document.getElementById('visionModalTitle').textContent = 'Add Vision Card';
+        document.getElementById('visionTitle').value = '';
+        document.getElementById('visionCategory').value = 'Purchases';
+        document.getElementById('visionImage').value = '';
+        document.getElementById('visionDesc').value = '';
+      }
+      openModal('visionModal');
+    }
+
+    function saveVisionCard(e) {
+      e.preventDefault();
+      const id = document.getElementById('visionId').value;
+      const payload = {
+        title: document.getElementById('visionTitle').value.trim(),
+        category: document.getElementById('visionCategory').value,
+        image: document.getElementById('visionImage').value.trim(),
+        description: document.getElementById('visionDesc').value.trim()
+      };
+      if (id) {
+        const v = state.vision.find(x => x.id === id);
+        if (v) Object.assign(v, payload);
+      } else {
+        state.vision.unshift({ id: uid(), ...payload });
+      }
+      saveState();
+      closeModal('visionModal');
+      renderVisionView();
+      showToast('Pinned to Vision Board.');
+    }
+
+    function deleteVisionCard(id) {
+      state.vision = state.vision.filter(v => v.id !== id);
+      saveState();
+      renderVisionView();
+    }
+
+    function renderVisionView() {
+      const cat = document.getElementById('visionCategoryFilter').value;
+      let list = [...state.vision];
+      if (cat !== 'all') list = list.filter(v => v.category === cat);
+
+      const container = document.getElementById('visionBoardContainer');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state"><h4>Curate Your Aesthetic Vision Board</h4><p>Pin images of dream destinations, workspace upgrades, career milestones, and guiding quotes.</p><button class="btn btn-primary btn-sm" onclick="openVisionModal()">+ Add First Vision Card</button></div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="masonry-grid">
+          ${list.map(v => `
+            <div class="vision-pin">
+              ${v.image
+                ? `<img src="${escapeHTML(v.image)}" alt="${escapeHTML(v.title)}" onerror="this.src='${getFallbackImage(v.title)}'" />`
+                : `<div class="vision-quote-card">“${escapeHTML(v.description || v.title)}”</div>`
+              }
+              <div style="padding:15px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                  <span class="badge badge-gold">${escapeHTML(v.category)}</span>
+                  <div>
+                    <button class="btn btn-ghost btn-sm" onclick="openVisionModal('${v.id}')">✎</button>
+                    <button class="btn btn-ghost btn-sm" onclick="deleteVisionCard('${v.id}')">✕</button>
+                  </div>
+                </div>
+                <h4 style="font-size:15px; font-weight:700;">${escapeHTML(v.title)}</h4>
+                ${v.image && v.description ? `<p style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">${escapeHTML(v.description)}</p>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       9. WEEKLY REVIEW
+       ========================================================================== */
+    function getWindowDates(startDaysAgo, endDaysAgo) {
+      const set = new Set();
+      for (let i = startDaysAgo; i <= endDaysAgo; i++) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        set.add(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
+      }
+      return set;
+    }
+
+    function renderReviewView() {
+      const thisWeek = getWindowDates(0, 6);
+      const prevWeek = getWindowDates(7, 13);
+
+      const earnThis = state.transactions.filter(t => t.type === 'Income' && thisWeek.has(t.date)).reduce((s, t) => s + Number(t.amount || 0), 0);
+      const earnPrev = state.transactions.filter(t => t.type === 'Income' && prevWeek.has(t.date)).reduce((s, t) => s + Number(t.amount || 0), 0);
+
+      const ordersThis = state.projects.filter(p => p.paymentStatus === 'Paid' && thisWeek.has(p.orderDate)).length;
+      const tasksThis = state.tasks.filter(t => t.completed && thisWeek.has(t.completedDate || t.date)).length;
+      const tasksPrev = state.tasks.filter(t => t.completed && prevWeek.has(t.completedDate || t.date)).length;
+
+      let habitsDoneThis = 0;
+      state.habits.forEach(h => {
+        thisWeek.forEach(dt => { if (h.completedDates && h.completedDates[dt]) habitsDoneThis++; });
+      });
+
+      const m = computeMetrics();
+
+      document.getElementById('weeklyReviewKpis').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Earned This Week</span></div>
+          <div class="kpi-value">${formatMoney(earnThis)}</div>
+          <div class="kpi-foot">Prev week: ${formatMoney(earnPrev)}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Total Dream Savings</span></div>
+          <div class="kpi-value">${formatMoney(m.totalSavings)}</div>
+          <div class="kpi-foot">Available: ${formatMoney(m.availableBalance)}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Tasks Completed</span></div>
+          <div class="kpi-value">${tasksThis}</div>
+          <div class="kpi-foot">Prev week: ${tasksPrev} tasks</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Habit Check-ins</span></div>
+          <div class="kpi-value">${habitsDoneThis}</div>
+          <div class="kpi-foot">Paid UGC orders: ${ordersThis}</div>
+        </div>
+      `;
+
+      // Comparison Bars
+      const maxBar = Math.max(1, earnThis, earnPrev);
+      document.getElementById('weeklyComparisonChart').innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+              <span>This Week Earnings</span><strong>${formatMoney(earnThis)}</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${Math.round((earnThis / maxBar) * 100)}%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+              <span>Previous Week Earnings</span><strong>${formatMoney(earnPrev)}</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${Math.round((earnPrev / maxBar) * 100)}%; opacity:0.5;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+              <span>Weekly Discipline Rate</span><strong>${calculatePeriodHabitRate(7)}%</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill completed" style="width:${calculatePeriodHabitRate(7)}%"></div></div>
+          </div>
+        </div>
+      `;
+
+      // Data-Driven Recommendations
+      const recs = [];
+      if (m.availableBalance > 0 && state.dreams.length > 0) {
+        recs.push(`You have ${formatMoney(m.availableBalance)} in Available Balance. Consider allocating 20–30% toward "${m.mainDream ? m.mainDream.title : 'your Dream Vault'}".`);
+      }
+      if (m.expectedUgcIncome > 0) {
+        recs.push(`You have ${formatMoney(m.expectedUgcIncome)} in Expected UGC Income. Follow up on deliverables to convert them into real earnings.`);
+      }
+      if (state.habits.length === 0) {
+        recs.push('Add 3–5 daily habits in Discipline to establish measurable weekly consistency.');
+      } else {
+        recs.push(`Your 7-day habit consistency is ${calculatePeriodHabitRate(7)}%. Focus on protecting your top streak next week.`);
+      }
+      if (state.dreams.length === 0) {
+        recs.push('Create your first Dream Vault so every new income entry has a clear purpose.');
+      }
+
+      document.getElementById('weeklyRecommendationsList').innerHTML = recs.map(r => `
+        <div class="list-item">
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <span style="color:var(--accent-gold); font-weight:700;">✦</span>
+            <span style="font-size:13.5px;">${escapeHTML(r)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ==========================================================================
+       10. SETTINGS & JSON BACKUP / RESTORE
+       ========================================================================== */
+    function renderSettingsView() {
+      document.getElementById('setUserName').value = state.settings.userName || '';
+      document.getElementById('setCurrency').value = state.settings.currency || '₸';
+      document.getElementById('setTheme').value = state.settings.theme || 'light';
+    }
+
+    function saveSettingsForm(e) {
+      e.preventDefault();
+      state.settings.userName = document.getElementById('setUserName').value.trim();
+      state.settings.currency = document.getElementById('setCurrency').value;
+      state.settings.theme = document.getElementById('setTheme').value;
+      saveState();
+      applyTheme();
+      updateHeader();
+      showToast('Settings saved.');
+    }
+
+    function exportBackupJSON() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `dreamvault-backup-${todayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('JSON backup downloaded.');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const imported = JSON.parse(evt.target.result);
+          if (!imported || typeof imported !== 'object') throw new Error('Invalid file');
+          state = { ...getDefaultState(), ...imported };
+          saveState();
+          applyTheme();
+          renderCurrentView();
+          showToast('Backup restored successfully!');
+        } catch (err) {
+          showToast('Invalid JSON backup file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetAllData() {
+      openConfirm(
+        'Reset All DREAMVAULT Data',
+        'This will permanently delete all dreams, transactions, UGC projects, habits, tasks, and vision cards. Are you sure?',
+        () => {
+          state = getDefaultState();
+          saveState();
+          applyTheme();
+          renderCurrentView();
+          showToast('All data cleared.');
+        }
+      );
+    }
+
+    /* ==========================================================================
+       FOCUS MODE POMODORO TIMER
+       ========================================================================== */
+    let focusSecondsLeft = 25 * 60;
+    let focusInterval = null;
+
+    function openFocusMode() {
+      document.getElementById('focusQuoteText').textContent = `“${QUOTES[Math.floor(Math.random() * QUOTES.length)]}”`;
+      updateFocusDisplay();
+      document.getElementById('focusOverlay').classList.add('active');
+    }
+
+    function closeFocusMode() {
+      clearInterval(focusInterval);
+      focusInterval = null;
+      document.getElementById('focusStartPauseBtn').textContent = 'Start Session';
+      document.getElementById('focusOverlay').classList.remove('active');
+    }
+
+    function toggleFocusTimer() {
+      if (focusInterval) {
+        clearInterval(focusInterval);
+        focusInterval = null;
+        document.getElementById('focusStartPauseBtn').textContent = 'Resume';
+      } else {
+        document.getElementById('focusStartPauseBtn').textContent = 'Pause';
+        focusInterval = setInterval(() => {
+          if (focusSecondsLeft > 0) {
+            focusSecondsLeft--;
+            updateFocusDisplay();
+          } else {
+            clearInterval(focusInterval);
+            focusInterval = null;
+            document.getElementById('focusStartPauseBtn').textContent = 'Start Session';
+            showToast('Focus session complete! Great discipline.');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetFocusTimer(mins) {
+      clearInterval(focusInterval);
+      focusInterval = null;
+      focusSecondsLeft = mins * 60;
+      document.getElementById('focusStartPauseBtn').textContent = 'Start Session';
+      updateFocusDisplay();
+    }
+
+    function updateFocusDisplay() {
+      const m = Math.floor(focusSecondsLeft / 60);
+      const s = focusSecondsLeft % 60;
+      document.getElementById('focusTimerText').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    /* ==========================================================================
+       INITIALIZATION
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      document.getElementById('sidebarQuote').textContent = `“${QUOTES[new Date().getDate() % QUOTES.length]}”`;
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
